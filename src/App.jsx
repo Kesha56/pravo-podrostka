@@ -22,16 +22,20 @@ import {
   Sparkles,
   Clock,
   Smartphone,
-  Users,
   Lock,
-  BookOpen,
   ChevronDown,
-  Zap,
   ExternalLink,
   Mail,
   ShieldCheck,
   Trash2,
-  Bell
+  Bell,
+  Play,
+  Pause,
+  Palette,
+  Sun,
+  Moon,
+  Eye,
+  MousePointer2
 } from 'lucide-react';
 
 const GLOBAL_STYLES = `
@@ -58,10 +62,19 @@ const GLOBAL_STYLES = `
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .pp-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .pp-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
   /* Пружинная анимация кнопок в стиле Apple / Reachable */
   .pp-btn {
     position: relative;
     overflow: hidden;
+    touch-action: manipulation;
     transition: transform 0.36s cubic-bezier(0.3, 1.6, 0.5, 1),
       box-shadow 0.3s ease,
       background-color 0.2s ease,
@@ -93,6 +106,20 @@ const GLOBAL_STYLES = `
   .pp-btn:active {
     transform: translateY(0px) scale(0.97);
     transition-duration: 0.1s;
+  }
+
+  .pp-tab-enter {
+    animation: ppFadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes ppFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* Анимация логотипа: пружинный подъём щита + прорисовка галочки */
@@ -272,8 +299,140 @@ const GLOBAL_STYLES = `
   .traps-stage .btile.pulse {
     transform: scale(1.13);
   }
+
+  /* =========================================================
+     ТЁМНАЯ ТЕМА (APPLE DARK GLASS)
+     ========================================================= */
+  .pp-app[data-theme="dark"] {
+    background-color: #070B14;
+    color: #F8FAFC;
+  }
+  .pp-app[data-theme="dark"] header {
+    background-color: rgba(7, 11, 20, 0.82) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  .pp-app[data-theme="dark"] footer {
+    background-color: rgba(7, 11, 20, 0.92) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    color: #94A3B8 !important;
+  }
+  .pp-app[data-theme="dark"] .bg-white,
+  .pp-app[data-theme="dark"] .bg-white\\/95,
+  .pp-app[data-theme="dark"] .bg-white\\/90,
+  .pp-app[data-theme="dark"] .bg-white\\/85 {
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    backdrop-filter: blur(18px);
+  }
+  .pp-app[data-theme="dark"] .bg-\\[\\#F5F5F7\\],
+  .pp-app[data-theme="dark"] .bg-\\[\\#F5F5F7\\]\\/95,
+  .pp-app[data-theme="dark"] .bg-\\[\\#F5F5F7\\]\\/90,
+  .pp-app[data-theme="dark"] .bg-\\[\\#F5F5F7\\]\\/85,
+  .pp-app[data-theme="dark"] .bg-\\[\\#F5F5F7\\]\\/80 {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+  }
+  .pp-app[data-theme="dark"] .bg-black\\/\\[0\\.045\\] {
+    background-color: rgba(255, 255, 255, 0.07) !important;
+  }
+  .pp-app[data-theme="dark"] .text-\\[\\#1D1D1F\\],
+  .pp-app[data-theme="dark"] .text-\\[\\#1D1D1F\\]\\/90,
+  .pp-app[data-theme="dark"] .text-\\[\\#1D1D1F\\]\\/85 {
+    color: #F8FAFC !important;
+  }
+  .pp-app[data-theme="dark"] .text-\\[\\#6E6E73\\],
+  .pp-app[data-theme="dark"] .text-\\[\\#86868B\\] {
+    color: #94A3B8 !important;
+  }
+  .pp-app[data-theme="dark"] .text-\\[\\#0071E3\\] {
+    color: #60A5FA !important;
+  }
+  .pp-app[data-theme="dark"] .border-black\\/\\[0\\.06\\],
+  .pp-app[data-theme="dark"] .border-black\\/\\[0\\.07\\],
+  .pp-app[data-theme="dark"] .border-black\\/\\[0\\.08\\],
+  .pp-app[data-theme="dark"] .border-black\\/10,
+  .pp-app[data-theme="dark"] .border-black\\/\\[0\\.05\\],
+  .pp-app[data-theme="dark"] .border-black\\/\\[0\\.04\\],
+  .pp-app[data-theme="dark"] .divide-black\\/\\[0\\.06\\] > :not([hidden]) ~ :not([hidden]),
+  .pp-app[data-theme="dark"] .divide-black\\/\\[0\\.07\\] > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .pp-app[data-theme="dark"] .bg-\\[\\#F2FBF5\\] {
+    background-color: rgba(16, 185, 129, 0.13) !important;
+    border-color: rgba(52, 211, 153, 0.32) !important;
+  }
+  .pp-app[data-theme="dark"] .text-\\[\\#1B873F\\] {
+    color: #34D399 !important;
+  }
+  .pp-app[data-theme="dark"] .bg-\\[\\#FFF5F5\\] {
+    background-color: rgba(244, 63, 94, 0.14) !important;
+    border-color: rgba(251, 113, 133, 0.35) !important;
+  }
+  .pp-app[data-theme="dark"] .text-\\[\\#D70015\\],
+  .pp-app[data-theme="dark"] .text-\\[\\#FF3B30\\] {
+    color: #FB7185 !important;
+  }
+  .pp-app[data-theme="dark"] input,
+  .pp-app[data-theme="dark"] select {
+    color: #F8FAFC !important;
+    background-color: rgba(15, 23, 42, 0.9) !important;
+  }
+  .pp-app[data-theme="dark"] .traps-stage {
+    background: linear-gradient(180deg, #0D1526 0%, #091120 60%, #070D19 100%);
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .pp-app[data-theme="dark"] .traps-stage .tbox,
+  .pp-app[data-theme="dark"] .traps-stage .cbox {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(96, 165, 250, 0.25);
+    color: #F8FAFC;
+  }
+  .pp-app[data-theme="dark"] .traps-stage .cbox .lab {
+    background: rgba(96, 165, 250, 0.16);
+    color: #60A5FA;
+  }
+  .pp-app[data-theme="dark"] .traps-stage .btile {
+    box-shadow: 0 0 0 5px rgba(15, 23, 42, 0.9), 0 14px 28px -10px rgba(0, 113, 227, 0.85);
+  }
+
+  /* =========================================================
+     ТЕМА ДЛЯ ДАЛЬТОНИКОВ (ПАЛИТРА OKABE–ITO: СИНИЙ + ОРАНЖЕВЫЙ)
+     ========================================================= */
+  .pp-app[data-theme="colorblind"] .text-\\[\\#0071E3\\] {
+    color: #005AB5 !important;
+  }
+  .pp-app[data-theme="colorblind"] .bg-\\[\\#0071E3\\] {
+    background-color: #005AB5 !important;
+  }
+  .pp-app[data-theme="colorblind"] .bg-\\[\\#F2FBF5\\] {
+    background-color: #EEF6FF !important;
+    border-color: #005AB5 !important;
+    border-width: 2px !important;
+    border-style: solid !important;
+  }
+  .pp-app[data-theme="colorblind"] .text-\\[\\#1B873F\\] {
+    color: #005AB5 !important;
+  }
+  .pp-app[data-theme="colorblind"] .bg-\\[\\#FFF5F5\\] {
+    background-color: #FFF4EB !important;
+    border-color: #C85000 !important;
+    border-width: 2px !important;
+    border-style: dashed !important;
+  }
+  .pp-app[data-theme="colorblind"] .text-\\[\\#D70015\\],
+  .pp-app[data-theme="colorblind"] .text-\\[\\#FF3B30\\] {
+    color: #C85000 !important;
+  }
+  .pp-app[data-theme="colorblind"] .traps-stage .tg.ok {
+    color: #005AB5;
+    background: #DBEAFE;
+  }
+  .pp-app[data-theme="colorblind"] .traps-stage .tg.danger,
+  .pp-app[data-theme="colorblind"] .traps-stage .tg.warn {
+    color: #9A3412;
+    background: #FFEDD5;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .pp-btn, .pp-btn::after, .brand-shield-svg, .brand-check-path {
+    .pp-btn, .pp-btn::after, .brand-shield-svg, .brand-check-path, .pp-tab-enter {
       animation: none !important;
       transition: none !important;
     }
@@ -284,7 +443,8 @@ const GLOBAL_STYLES = `
  * Векторный логотип «ПравоПодростка 14–17» (щит с галочкой + 14–17 + подпись)
  * с пружинной анимацией щита и прорисовкой галочки при наведении.
  */
-function BrandLogo({ compact = false }) {
+function BrandLogo({ compact = false, theme = 'light' }) {
+  const accent = theme === 'colorblind' ? '#005AB5' : theme === 'dark' ? '#60A5FA' : '#0071E3';
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
       <svg
@@ -296,14 +456,14 @@ function BrandLogo({ compact = false }) {
       >
         <path
           d="M22 3L6 9.5V22.5C6 33.4 12.8 42.1 22 45C31.2 42.1 38 33.4 38 22.5V9.5L22 3Z"
-          stroke="#0071E3"
+          stroke={accent}
           strokeWidth="3.2"
           strokeLinejoin="round"
         />
         <path
           className="brand-check-path"
           d="M15 24.5L20 29.5L30.5 18.5"
-          stroke="#0071E3"
+          stroke={accent}
           strokeWidth="3.4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -311,14 +471,16 @@ function BrandLogo({ compact = false }) {
       </svg>
       <div className="flex flex-col leading-none">
         <span
-          className={`font-extrabold tracking-tight text-[#0071E3] transition-colors group-hover:text-[#0077ED] ${
+          style={{ color: accent }}
+          className={`font-extrabold tracking-tight transition-colors ${
             compact ? 'text-[17px]' : 'text-[20px]'
           }`}
         >
           14–17
         </span>
         <span
-          className={`font-bold tracking-[0.04em] text-[#0071E3] uppercase mt-0.5 transition-colors group-hover:text-[#0077ED] ${
+          style={{ color: accent }}
+          className={`font-bold tracking-[0.04em] uppercase mt-0.5 transition-colors ${
             compact ? 'text-[8.5px]' : 'text-[9.5px]'
           }`}
         >
@@ -330,7 +492,7 @@ function BrandLogo({ compact = false }) {
 }
 
 /**
- * Полноэкранный интерактивный фон GradientASCII в светлой эстетике Apple.
+ * Полноэкранный интерактивный фон GradientASCII в эстетике Apple.
  */
 function GradientASCII({
   colors = ['#0071E3', '#0284C7', '#38BDF8', '#7DD3FC'],
@@ -350,10 +512,11 @@ function GradientASCII({
   scrambleRadius = 0.1,
   clickEffect = 'wave',
   intro = true,
-  lightMode = true
+  theme = 'light'
 }) {
   const canvasRef = useRef(null);
   const colorsKey = colors.join(',');
+  const lightMode = theme !== 'dark';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -367,7 +530,11 @@ function GradientASCII({
     let height = window.innerHeight || 0;
     let cols = 0;
     let rows = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = width < 768;
+    const effectiveCellSize = isMobile ? Math.max(22, cellSize + 4) : cellSize;
+    let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.4 : 2);
+    let lastRenderTs = 0;
+    const minFrameDelta = isMobile ? 42 : 24;
 
     const parsedColors = colorsKey.split(',').map((hex) => {
       const clean = hex.trim().replace('#', '');
@@ -404,19 +571,19 @@ function GradientASCII({
       width = window.innerWidth || 0;
       height = window.innerHeight || 0;
       if (width <= 0 || height <= 0) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.4 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(width / cellSize) + 1;
-      rows = Math.ceil(height / cellSize) + 1;
+      cols = Math.ceil(width / effectiveCellSize) + 1;
+      rows = Math.ceil(height / effectiveCellSize) + 1;
     };
 
     resize();
     window.addEventListener('resize', resize);
 
     const handleMouseMove = (e) => {
-      if (!mouseInteraction) return;
+      if (!mouseInteraction || isMobile) return;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
@@ -451,6 +618,11 @@ function GradientASCII({
         animId = requestAnimationFrame(render);
         return;
       }
+      if (now - lastRenderTs < minFrameDelta && lastRenderTs !== 0) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      lastRenderTs = now;
 
       const elapsed = ((now - startTime) / 1000) * speed;
       const introFactor = intro ? Math.min(1, elapsed / 1.0) : 1;
@@ -461,8 +633,9 @@ function GradientASCII({
         bgGrad.addColorStop(0.5, '#F2F7FC');
         bgGrad.addColorStop(1, '#F5F5F7');
       } else {
-        bgGrad.addColorStop(0, '#071324');
-        bgGrad.addColorStop(1, '#0B192C');
+        bgGrad.addColorStop(0, '#070B14');
+        bgGrad.addColorStop(0.5, '#0A1222');
+        bgGrad.addColorStop(1, '#070B14');
       }
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
@@ -476,15 +649,21 @@ function GradientASCII({
         horizonY,
         Math.max(width, height) * 0.72
       );
-      radial.addColorStop(0, `rgba(56, 189, 248, ${0.14 * gradientOpacity * introFactor})`);
-      radial.addColorStop(0.45, `rgba(0, 113, 227, ${0.07 * gradientOpacity * introFactor})`);
-      radial.addColorStop(1, 'rgba(245, 245, 247, 0)');
+      if (lightMode) {
+        radial.addColorStop(0, `rgba(56, 189, 248, ${0.14 * gradientOpacity * introFactor})`);
+        radial.addColorStop(0.45, `rgba(0, 113, 227, ${0.07 * gradientOpacity * introFactor})`);
+        radial.addColorStop(1, 'rgba(245, 245, 247, 0)');
+      } else {
+        radial.addColorStop(0, `rgba(56, 189, 248, ${0.16 * gradientOpacity * introFactor})`);
+        radial.addColorStop(0.45, `rgba(0, 113, 227, ${0.11 * gradientOpacity * introFactor})`);
+        radial.addColorStop(1, 'rgba(7, 11, 20, 0)');
+      }
       ctx.fillStyle = radial;
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `600 ${Math.max(
         10,
-        Math.floor(cellSize * 0.7)
+        Math.floor(effectiveCellSize * 0.7)
       )}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -494,11 +673,11 @@ function GradientASCII({
       const charCount = characters.length;
 
       for (let r = 0; r < rows; r++) {
-        const py = r * cellSize + cellSize * 0.5;
+        const py = r * effectiveCellSize + effectiveCellSize * 0.5;
         const ny = py / height;
 
         for (let c = 0; c < cols; c++) {
-          const px = c * cellSize + cellSize * 0.5;
+          const px = c * effectiveCellSize + effectiveCellSize * 0.5;
           const nx = px / width;
 
           const cellRand = hash2D(c, r);
@@ -526,7 +705,7 @@ function GradientASCII({
           }
 
           let mouseBoost = 0;
-          if (mouse.active && mouseInteraction) {
+          if (mouse.active && mouseInteraction && !isMobile) {
             const dm = Math.hypot(px - mouse.x, py - mouse.y);
             if (dm < scramblePx) mouseBoost = 1 - dm / scramblePx;
           }
@@ -626,7 +805,8 @@ function TechText({
   labels = true,
   color = '#1D1D1F',
   draggable = true,
-  sweep = true
+  sweep = true,
+  theme = 'light'
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -637,6 +817,13 @@ function TechText({
     if (!container || !canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const isDark = theme === 'dark';
+    const isCB = theme === 'colorblind';
+    const resolvedAccent = isCB ? '#005AB5' : isDark ? '#60A5FA' : accentColor;
+    const resolvedStroke = isDark ? 'rgba(248, 250, 252, 0.78)' : color;
+    const resolvedFill = isDark ? '#0B1221' : '#FFFFFF';
+    const resolvedHoverFill = isDark ? '#152544' : '#EBF5FF';
 
     let width = container.clientWidth || 960;
     let height = container.clientHeight || 280;
@@ -867,22 +1054,20 @@ function TechText({
         const outerStrokeW = (isHovered ? strokeWidth + 0.7 : strokeWidth) * 1.9;
         ctx.setLineDash([dashLength, dashGap]);
         ctx.lineWidth = outerStrokeW;
-        ctx.strokeStyle = isHovered ? accentColor : color;
+        ctx.strokeStyle = isHovered ? resolvedAccent : resolvedStroke;
         ctx.lineJoin = 'round';
         ctx.shadowColor = isHovered ? 'rgba(0, 113, 227, 0.25)' : 'rgba(15, 23, 42, 0.08)';
         ctx.shadowBlur = isHovered ? 12 : 6;
 
-        // Сначала рисуем пунктирный контур, затем плотную заливку поверх,
-        // чтобы полностью скрыть внутренние пересечения штрихов в буквах (Р, А, 4)
         if (l.isDash) {
           drawDashShape(l, false, true);
           ctx.shadowBlur = 0;
-          ctx.fillStyle = isHovered ? '#EBF5FF' : '#FFFFFF';
+          ctx.fillStyle = isHovered ? resolvedHoverFill : resolvedFill;
           drawDashShape(l, true, false);
         } else {
           ctx.strokeText(l.ch, 0, 0);
           ctx.shadowBlur = 0;
-          ctx.fillStyle = isHovered ? '#EBF5FF' : '#FFFFFF';
+          ctx.fillStyle = isHovered ? resolvedHoverFill : resolvedFill;
           ctx.fillText(l.ch, 0, 0);
         }
 
@@ -893,14 +1078,16 @@ function TechText({
             const alpha = (1 - distSweep / 0.14) * 0.85;
             ctx.setLineDash([]);
             ctx.lineWidth = outerStrokeW;
-            ctx.strokeStyle = `rgba(0, 113, 227, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = isDark
+              ? `rgba(96, 165, 250, ${alpha.toFixed(3)})`
+              : `rgba(0, 113, 227, ${alpha.toFixed(3)})`;
             if (l.isDash) {
               drawDashShape(l, false, true);
-              ctx.fillStyle = isHovered ? '#EBF5FF' : '#FFFFFF';
+              ctx.fillStyle = isHovered ? resolvedHoverFill : resolvedFill;
               drawDashShape(l, true, false);
             } else {
               ctx.strokeText(l.ch, 0, 0);
-              ctx.fillStyle = isHovered ? '#EBF5FF' : '#FFFFFF';
+              ctx.fillStyle = isHovered ? resolvedHoverFill : resolvedFill;
               ctx.fillText(l.ch, 0, 0);
             }
           }
@@ -909,14 +1096,14 @@ function TechText({
         if ((selection || labels) && (isHovered || idx === draggedIndex)) {
           ctx.setLineDash([3, 3]);
           ctx.lineWidth = 1;
-          ctx.strokeStyle = 'rgba(0, 113, 227, 0.65)';
+          ctx.strokeStyle = isDark ? 'rgba(96, 165, 250, 0.7)' : 'rgba(0, 113, 227, 0.65)';
           const boxW = l.width + 12;
           const boxH = l.height + 16;
           ctx.strokeRect(-boxW / 2, -l.height - 4, boxW, boxH);
           if (labels) {
             ctx.setLineDash([]);
             ctx.font = '600 10px ui-monospace, monospace';
-            ctx.fillStyle = '#0071E3';
+            ctx.fillStyle = resolvedAccent;
             ctx.fillText(`0${idx + 1}`, 0, -l.height - 9);
           }
         }
@@ -979,7 +1166,8 @@ function TechText({
     labels,
     color,
     draggable,
-    sweep
+    sweep,
+    theme
   ]);
 
   return (
@@ -993,21 +1181,724 @@ function TechText({
 }
 
 /**
+ * Быстрый интерактивный обзор сайта (~14 секунд, 5 сцен по 2.8 сек)
+ * В единой эстетике Apple / сайта с живой демонстрацией каждого инструмента.
+ */
+const TOUR_SCENARIOS = [
+  {
+    id: 'start',
+    badge: '01 • Навигатор',
+    shortName: 'Обзор',
+    path: 'pravo-podrostka / obzor',
+    title: 'Все права 14–17 лет в одном месте',
+    subtitle: 'Трудовой и Гражданский кодексы РФ простым и понятным языком без сложных терминов.',
+    targetTab: 'calculator',
+    cta: 'К инструментам'
+  },
+  {
+    id: 'calculator',
+    badge: '02 • Калькулятор ТК РФ',
+    shortName: 'Калькулятор',
+    path: 'pravo-podrostka / kalkulyator',
+    title: 'Проверка графика и условий за 10 секунд',
+    subtitle: 'Мгновенно выявляет переработки, ночные смены и незаконный испытательный срок.',
+    targetTab: 'calculator',
+    cta: 'Открыть калькулятор'
+  },
+  {
+    id: 'documents',
+    badge: '03 • Документы',
+    shortName: 'Документы',
+    path: 'pravo-podrostka / dokumenty',
+    title: 'Готовые бланки и заявления в один клик',
+    subtitle: 'Согласие родителей по ст. 63 ТК РФ или требование оплаты отработанной смены.',
+    targetTab: 'documents',
+    cta: 'Собрать документ'
+  },
+  {
+    id: 'radar',
+    badge: '04 • Шкала и карты',
+    shortName: 'Права 14–18',
+    path: 'pravo-podrostka / shkala-prav',
+    title: 'Рубежи 14, 16, 18 лет и своя карта',
+    subtitle: 'Как открыть молодёжную карту с 14 лет по ст. 26 ГК РФ и защитить свои деньги.',
+    targetTab: 'radar',
+    cta: 'Смотреть шкалу'
+  },
+  {
+    id: 'traps',
+    badge: '05 • Анти-обман',
+    shortName: 'Ловушки',
+    path: 'pravo-podrostka / lovushki',
+    title: 'Защита от 5 главных уловок работодателей',
+    subtitle: 'Вежливые ответы со ссылками на статьи ТК РФ против штрафов и бесплатных стажировок.',
+    targetTab: 'traps',
+    cta: 'Изучить ловушки'
+  }
+];
+
+const SiteVideoTour = React.memo(function SiteVideoTour({ onNavigate, playSignal, theme }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const [sceneProgress, setSceneProgress] = useState(0);
+  const [flashTransition, setFlashTransition] = useState(false);
+
+  const containerRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const rafRef = useRef(0);
+  const elapsedRef = useRef(0);
+  const lastTsRef = useRef(0);
+  const isVisibleRef = useRef(true);
+  const lastUiTickRef = useRef(0);
+
+  const SCENE_DURATION = 2800;
+  const TOTAL_SCENES = TOUR_SCENARIOS.length;
+  const TOTAL_DURATION = SCENE_DURATION * TOTAL_SCENES;
+
+  const isDark = theme === 'dark';
+  const isCB = theme === 'colorblind';
+  const primaryAccent = isCB ? '#005AB5' : '#0071E3';
+  const warnColor = isCB ? '#C85000' : '#D70015';
+  const okColor = isCB ? '#005AB5' : '#1B873F';
+
+  useEffect(() => {
+    if (playSignal > 0) {
+      setHasStarted(true);
+      setIsPlaying(true);
+    }
+  }, [playSignal]);
+
+  const jumpToScene = useCallback(
+    (idx) => {
+      const clamped = ((idx % TOTAL_SCENES) + TOTAL_SCENES) % TOTAL_SCENES;
+      elapsedRef.current = clamped * SCENE_DURATION;
+      setSceneIndex(clamped);
+      setSceneProgress(0);
+      setHasStarted(true);
+      setFlashTransition(true);
+      setTimeout(() => setFlashTransition(false), 240);
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${clamped / TOTAL_SCENES})`;
+      }
+    },
+    [TOTAL_SCENES]
+  );
+
+  useEffect(() => {
+    if (!isPlaying) {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+      lastTsRef.current = 0;
+      return;
+    }
+
+    const tick = (ts) => {
+      if (!isVisibleRef.current || document.hidden) {
+        rafRef.current = 0;
+        lastTsRef.current = 0;
+        return;
+      }
+
+      if (!lastTsRef.current) lastTsRef.current = ts;
+      const dt = Math.min(100, ts - lastTsRef.current);
+      lastTsRef.current = ts;
+
+      elapsedRef.current = (elapsedRef.current + dt) % TOTAL_DURATION;
+      const totalRatio = elapsedRef.current / TOTAL_DURATION;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${totalRatio})`;
+      }
+
+      if (ts - lastUiTickRef.current >= 50) {
+        lastUiTickRef.current = ts;
+        const nextIdx = Math.min(
+          TOTAL_SCENES - 1,
+          Math.floor(elapsedRef.current / SCENE_DURATION)
+        );
+        const within = (elapsedRef.current % SCENE_DURATION) / SCENE_DURATION;
+
+        setSceneIndex((prev) => {
+          if (prev !== nextIdx) {
+            setFlashTransition(true);
+            setTimeout(() => setFlashTransition(false), 220);
+          }
+          return nextIdx;
+        });
+        setSceneProgress(within);
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisibleRef.current = Boolean(entry && entry.isIntersecting);
+        if (isVisibleRef.current && isPlaying && !rafRef.current) {
+          lastTsRef.current = 0;
+          rafRef.current = requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
+    const onVisChange = () => {
+      if (!document.hidden && isVisibleRef.current && isPlaying && !rafRef.current) {
+        lastTsRef.current = 0;
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+
+    rafRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisChange);
+    };
+  }, [isPlaying, TOTAL_DURATION, TOTAL_SCENES]);
+
+  const current = TOUR_SCENARIOS[sceneIndex];
+  const p = sceneProgress;
+
+  const cursorPos = useMemo(() => {
+    if (sceneIndex === 0) {
+      const idx = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+      const pts = [
+        { x: 28, y: 34 },
+        { x: 74, y: 34 },
+        { x: 28, y: 74 },
+        { x: 74, y: 74 }
+      ];
+      return pts[idx];
+    }
+    if (sceneIndex === 1) {
+      return { x: Math.min(82, 34 + p * 56), y: p < 0.45 ? 46 : 74 };
+    }
+    if (sceneIndex === 2) {
+      return { x: p < 0.5 ? 68 : 78, y: p < 0.5 ? 36 : 76 };
+    }
+    if (sceneIndex === 3) {
+      return { x: p < 0.35 ? 18 : p < 0.7 ? 42 : 64, y: 22 };
+    }
+    return { x: 78, y: Math.min(82, 22 + p * 62) };
+  }, [sceneIndex, p]);
+
+  return (
+    <section
+      ref={containerRef}
+      aria-label="Быстрый обзор возможностей сайта"
+      className={`relative overflow-hidden rounded-[28px] border transition-colors ${
+        isDark
+          ? 'bg-gradient-to-br from-[#0F172A] via-[#0B1222] to-[#080D18] border-white/10 shadow-[0_14px_44px_rgba(0,0,0,0.5)]'
+          : 'bg-gradient-to-br from-white via-[#F9FBFD] to-[#EEF4FB] border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.04)]'
+      }`}
+      style={{ contain: 'layout paint' }}
+    >
+      <div
+        className={`h-[3px] w-full overflow-hidden ${
+          isDark ? 'bg-white/10' : 'bg-black/[0.06]'
+        }`}
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full w-full origin-left transition-none"
+          style={{
+            backgroundColor: primaryAccent,
+            boxShadow: `0 0 12px ${primaryAccent}`,
+            transform: `scaleX(${sceneIndex / TOTAL_SCENES})`
+          }}
+        />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-200 ${
+          flashTransition ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          background: isDark
+            ? 'linear-gradient(110deg, transparent 25%, rgba(96,165,250,0.14) 50%, transparent 75%)'
+            : 'linear-gradient(110deg, transparent 25%, rgba(0,113,227,0.09) 50%, transparent 75%)'
+        }}
+      />
+
+      {!hasStarted && (
+        <div
+          onClick={() => {
+            setHasStarted(true);
+            setIsPlaying(true);
+          }}
+          className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 cursor-pointer backdrop-blur-[3px] transition-opacity ${
+            isDark ? 'bg-[#070B14]/45' : 'bg-white/55'
+          }`}
+        >
+          <button
+            type="button"
+            className="w-16 h-16 rounded-full text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+            style={{ backgroundColor: primaryAccent }}
+            aria-label="Запустить быстрый обзор"
+          >
+            <Play className="w-7 h-7 fill-current ml-0.5" />
+          </button>
+          <span
+            className={`text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border shadow-sm ${
+              isDark
+                ? 'bg-[#121929]/90 text-white border-white/15'
+                : 'bg-white/95 text-[#1D1D1F] border-black/[0.08]'
+            }`}
+          >
+            Экспресс-знакомство с сайтом
+          </span>
+        </div>
+      )}
+
+      <div className="p-5 sm:p-8 lg:p-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div key={current.id} className="lg:col-span-5 space-y-3 pp-tab-enter">
+            <div
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
+              style={{
+                backgroundColor: isDark ? 'rgba(96,165,250,0.15)' : 'rgba(0,113,227,0.09)',
+                color: isDark ? '#60A5FA' : primaryAccent
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{current.badge}</span>
+            </div>
+
+            <h2
+              className={`text-xl sm:text-3xl font-semibold tracking-tight leading-snug ${
+                isDark ? 'text-white' : 'text-[#1D1D1F]'
+              }`}
+            >
+              {current.title}
+            </h2>
+
+            <p
+              className={`text-sm sm:text-base leading-relaxed ${
+                isDark ? 'text-slate-300' : 'text-[#6E6E73]'
+              }`}
+            >
+              {current.subtitle}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div
+              className={`relative rounded-2xl border overflow-hidden shadow-md transition-colors ${
+                isDark ? 'bg-[#121A2D] border-white/10' : 'bg-white border-black/[0.08]'
+              }`}
+            >
+              <div
+                className={`px-4 py-2.5 border-b flex items-center justify-between gap-2 text-xs ${
+                  isDark
+                    ? 'bg-[#0C1220] border-white/10 text-slate-400'
+                    : 'bg-[#F5F5F7] border-black/[0.06] text-[#6E6E73]'
+                }`}
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/85" />
+                </div>
+                <div
+                  className={`px-2.5 py-0.5 rounded-md font-mono text-[11px] truncate ${
+                    isDark ? 'bg-white/5 text-slate-300' : 'bg-white text-[#1D1D1F]/80'
+                  }`}
+                >
+                  {current.path}
+                </div>
+                <span
+                  className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded flex items-center gap-1"
+                  style={{
+                    backgroundColor: isDark ? 'rgba(96,165,250,0.18)' : 'rgba(0,113,227,0.1)',
+                    color: isDark ? '#60A5FA' : primaryAccent
+                  }}
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: isDark ? '#60A5FA' : primaryAccent }}
+                  />
+                  LIVE
+                </span>
+              </div>
+
+              <div className="relative p-4 sm:p-6 min-h-[220px] flex flex-col justify-center overflow-hidden">
+                {hasStarted && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute z-20 transition-all duration-300 ease-out"
+                    style={{
+                      left: `${cursorPos.x}%`,
+                      top: `${cursorPos.y}%`
+                    }}
+                  >
+                    <span
+                      className="absolute -inset-2 rounded-full opacity-35 animate-ping"
+                      style={{ backgroundColor: primaryAccent }}
+                    />
+                    <MousePointer2
+                      className="w-4 h-4 drop-shadow-md"
+                      style={{ color: isDark ? '#FFFFFF' : '#1D1D1F', fill: primaryAccent }}
+                    />
+                  </div>
+                )}
+
+                {sceneIndex === 0 && (
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    {[
+                      { label: 'Калькулятор ТК РФ', sub: 'Нормы часов', active: p < 0.28 },
+                      { label: 'Конструктор', sub: 'Согласие 14+', active: p >= 0.28 && p < 0.54 },
+                      { label: 'Шкала 14–18', sub: 'Карты и права', active: p >= 0.54 && p < 0.78 },
+                      { label: 'Ловушки', sub: 'Защита от штрафов', active: p >= 0.78 }
+                    ].map((card, i) => (
+                      <div
+                        key={i}
+                        className={`rounded-xl p-3 sm:p-3.5 border transition-all duration-200 ${
+                          card.active
+                            ? 'scale-[1.03] shadow-sm'
+                            : isDark
+                            ? 'bg-white/[0.03] border-white/10'
+                            : 'bg-[#F5F5F7]/80 border-black/[0.05]'
+                        }`}
+                        style={
+                          card.active
+                            ? {
+                                borderColor: primaryAccent,
+                                backgroundColor: isDark
+                                  ? 'rgba(96,165,250,0.16)'
+                                  : 'rgba(0,113,227,0.08)'
+                              }
+                            : undefined
+                        }
+                      >
+                        <div
+                          className={`text-xs sm:text-sm font-semibold ${
+                            isDark ? 'text-white' : 'text-[#1D1D1F]'
+                          }`}
+                        >
+                          {card.label}
+                        </div>
+                        <div
+                          className={`text-[11px] mt-0.5 ${
+                            isDark ? 'text-slate-400' : 'text-[#6E6E73]'
+                          }`}
+                        >
+                          {card.sub}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {sceneIndex === 1 && (
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between text-xs sm:text-sm">
+                      <span className={isDark ? 'text-slate-300' : 'text-[#6E6E73]'}>
+                        Возраст:{' '}
+                        <strong className={isDark ? 'text-white' : 'text-[#1D1D1F]'}>16 лет</strong>{' '}
+                        (учебное время)
+                      </span>
+                      <span
+                        className="font-bold tabular-nums"
+                        style={{ color: p > 0.35 ? warnColor : okColor }}
+                      >
+                        {p < 0.35 ? '4 ч / день' : '6 ч / день • переработка'}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`h-3 rounded-full overflow-hidden relative ${
+                        isDark ? 'bg-white/10' : 'bg-[#F5F5F7]'
+                      }`}
+                    >
+                      <div
+                        className="h-full rounded-full transition-all duration-150"
+                        style={{
+                          width: `${Math.min(84, 38 + p * 54)}%`,
+                          backgroundColor: p > 0.35 ? warnColor : primaryAccent
+                        }}
+                      />
+                    </div>
+
+                    <div
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 border text-xs ${
+                        isDark
+                          ? 'bg-white/[0.03] border-white/10 text-slate-200'
+                          : 'bg-[#F5F5F7] border-black/[0.05] text-[#1D1D1F]'
+                      }`}
+                    >
+                      <span>Назначен испытательный срок</span>
+                      <span
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white transition-transform"
+                        style={{
+                          backgroundColor: p > 0.3 ? warnColor : '#94A3B8',
+                          transform: p > 0.3 ? 'scale(1.04)' : 'scale(0.95)'
+                        }}
+                      >
+                        {p > 0.3 ? 'ЗАПРЕЩЕНО • ст. 70 ТК РФ' : 'Проверка...'}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {sceneIndex === 2 && (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div
+                        className={`rounded-xl px-3 py-2 border text-xs ${
+                          isDark
+                            ? 'bg-white/[0.03] border-white/10 text-slate-200'
+                            : 'bg-[#F5F5F7] border-black/[0.06] text-[#1D1D1F]'
+                        }`}
+                      >
+                        <div className="text-[10px] opacity-60">Тип бланка</div>
+                        <div className="font-semibold truncate">Согласие родителей (14+)</div>
+                      </div>
+                      <div
+                        className={`rounded-xl px-3 py-2 border text-xs ${
+                          isDark
+                            ? 'bg-white/[0.03] border-white/10 text-slate-200'
+                            : 'bg-[#F5F5F7] border-black/[0.06] text-[#1D1D1F]'
+                        }`}
+                      >
+                        <div className="text-[10px] opacity-60">Должность</div>
+                        <div className="font-semibold truncate">
+                          {'Курьер / Помощник'.slice(0, Math.max(4, Math.floor(p * 26)))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`rounded-xl p-3.5 border flex items-center justify-between gap-3 ${
+                        isDark
+                          ? 'bg-white/[0.04] border-white/10'
+                          : 'bg-[#F9FBFD] border-black/[0.07]'
+                      }`}
+                    >
+                      <div className="text-xs flex items-center gap-3">
+                        <div>
+                          <div
+                            className={`font-semibold ${isDark ? 'text-white' : 'text-[#1D1D1F]'}`}
+                          >
+                            Согласие по ст. 63 ТК РФ
+                          </div>
+                          <svg viewBox="0 0 120 24" className="w-24 h-5 mt-1">
+                            <path
+                              d="M4 18 C 18 4, 28 22, 42 10 C 56 2, 64 20, 82 11 C 94 6, 104 16, 116 12"
+                              fill="none"
+                              stroke={isDark ? '#60A5FA' : primaryAccent}
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeDasharray="160"
+                              strokeDashoffset={Math.max(0, 160 - p * 260)}
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                      <span
+                        className="px-3 py-1 rounded-full text-xs font-bold text-white shrink-0 transition-transform"
+                        style={{
+                          backgroundColor: okColor,
+                          transform: p > 0.45 ? 'scale(1)' : 'scale(0.9)'
+                        }}
+                      >
+                        {p > 0.45 ? 'ГОТОВО ✓' : 'Сборка...'}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {sceneIndex === 3 && (
+                  <div className="space-y-3.5">
+                    <div className="flex items-center gap-2">
+                      {['14 лет', '16 лет', '18 лет'].map((yr, idx) => {
+                        const active =
+                          (idx === 0 && p < 0.35) ||
+                          (idx === 1 && p >= 0.35 && p < 0.7) ||
+                          (idx === 2 && p >= 0.7);
+                        return (
+                          <span
+                            key={yr}
+                            className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                              active
+                                ? 'text-white shadow-sm scale-105'
+                                : isDark
+                                ? 'bg-white/10 text-slate-300'
+                                : 'bg-[#F5F5F7] text-[#6E6E73]'
+                            }`}
+                            style={active ? { backgroundColor: primaryAccent } : undefined}
+                          >
+                            {yr}
+                          </span>
+                        );
+                      })}
+                    </div>
+
+                    <div
+                      className="rounded-2xl p-4 text-white flex items-center justify-between shadow-lg transition-transform duration-300"
+                      style={{
+                        background: isCB
+                          ? 'linear-gradient(135deg, #005AB5 0%, #003E80 100%)'
+                          : 'linear-gradient(135deg, #0071E3 0%, #0284C7 60%, #0369A1 100%)',
+                        transform: `perspective(600px) rotateY(${(p - 0.5) * 10}deg)`
+                      }}
+                    >
+                      <div>
+                        <div className="text-[11px] uppercase tracking-wider opacity-80">
+                          Молодёжная карта • ст. 26 ГК РФ
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold mt-0.5 tabular-nums">
+                          +{Math.round(Math.min(1, p * 1.45) * 18500).toLocaleString('ru-RU')} ₽
+                        </div>
+                      </div>
+                      <CreditCard className="w-8 h-8 opacity-90" />
+                    </div>
+                  </div>
+                )}
+
+                {sceneIndex === 4 && (
+                  <div className="relative space-y-2.5">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 right-0 h-[2px] opacity-75 z-10"
+                      style={{
+                        top: `${Math.min(95, p * 110)}%`,
+                        background: `linear-gradient(90deg, transparent, ${primaryAccent}, transparent)`,
+                        boxShadow: `0 0 12px ${primaryAccent}`
+                      }}
+                    />
+                    {[
+                      { text: 'Бесплатная стажировка 5 дней', threshold: 0.22 },
+                      { text: 'Штраф 1 000 ₽ за опоздание', threshold: 0.5 },
+                      { text: 'Испытательный срок 2 месяца', threshold: 0.74 }
+                    ].map((trap, i) => {
+                      const blocked = p >= trap.threshold;
+                      return (
+                        <div
+                          key={i}
+                          className={`flex items-center justify-between rounded-xl px-3.5 py-2 border text-xs transition-all ${
+                            isDark
+                              ? 'bg-white/[0.03] border-white/10'
+                              : 'bg-[#F5F5F7]/90 border-black/[0.05]'
+                          }`}
+                        >
+                          <span
+                            className={
+                              blocked
+                                ? 'line-through opacity-55'
+                                : isDark
+                                ? 'text-white font-medium'
+                                : 'text-[#1D1D1F] font-medium'
+                            }
+                          >
+                            {trap.text}
+                          </span>
+                          <span
+                            className="text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white shrink-0"
+                            style={{ backgroundColor: blocked ? okColor : warnColor }}
+                          >
+                            {blocked ? 'Защищено ✓' : 'Уловка'}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className={`mt-6 pt-4 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            isDark ? 'border-white/10' : 'border-black/[0.06]'
+          }`}
+        >
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => {
+                setHasStarted(true);
+                setIsPlaying((prev) => !prev);
+              }}
+              className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer shrink-0 ${
+                isDark
+                  ? 'bg-white/10 border-white/15 text-white hover:bg-white/15'
+                  : 'bg-white border-black/[0.08] text-[#1D1D1F] hover:bg-black/[0.04]'
+              }`}
+              aria-label={isPlaying ? 'Пауза' : 'Воспроизвести'}
+            >
+              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+            </button>
+
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {TOUR_SCENARIOS.map((sc, idx) => {
+                const active = idx === sceneIndex;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    onClick={() => jumpToScene(idx)}
+                    className={`h-8 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                      active
+                        ? 'px-3.5 text-white shadow-sm'
+                        : isDark
+                        ? 'px-2.5 bg-white/10 text-slate-300 hover:bg-white/15'
+                        : 'px-2.5 bg-black/[0.05] text-[#6E6E73] hover:bg-black/[0.09]'
+                    }`}
+                    style={active ? { backgroundColor: primaryAccent } : undefined}
+                  >
+                    <span>0{idx + 1}</span>
+                    {active && <span className="truncate max-w-[120px]">{sc.shortName}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate(current.targetTab)}
+            className="pp-btn inline-flex items-center justify-center gap-1.5 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full cursor-pointer shadow-sm w-full sm:w-auto"
+            style={{ backgroundColor: primaryAccent }}
+          >
+            <span>{current.cta}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+});
+
+/**
  * Четкая 3D-карусель FlexCarousel (без мыльного 3D-растяжения шрифтов).
  * Центральная карточка в покое рендерится нативным 2D-слоем (transform: none) для Retina-резкости.
  */
-function FlexCarousel({ items = [], onSelectModule }) {
+function FlexCarousel({ items = [], onSelectModule, theme = 'light' }) {
   const wrapperRef = useRef(null);
   const cardRefs = useRef([]);
   const wakeRef = useRef(() => {});
   const [activeIndex, setActiveIndex] = useState(0);
   const [containerWidth, setContainerWidth] = useState(1120);
 
+  const isDark = theme === 'dark';
+  const isCB = theme === 'colorblind';
+  const primaryAccent = isCB ? '#005AB5' : '#0071E3';
+
   const stateRef = useRef({
     targetIndex: 0,
     currentPos: 0,
     isDragging: false,
     startX: 0,
+    startY: 0,
     dragStartPos: 0,
     movedDistance: 0,
     wheelAccumulator: 0
@@ -1098,8 +1989,9 @@ function FlexCarousel({ items = [], onSelectModule }) {
           cardEl.style.transform = 'none';
           cardEl.style.opacity = '1';
           cardEl.style.zIndex = '60';
-          cardEl.style.boxShadow =
-            '0 22px 46px -14px rgba(0, 113, 227, 0.22), 0 10px 24px -10px rgba(15, 23, 42, 0.1)';
+          cardEl.style.boxShadow = isDark
+            ? '0 22px 46px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(96, 165, 250, 0.35)'
+            : '0 22px 46px -14px rgba(0, 113, 227, 0.22), 0 10px 24px -10px rgba(15, 23, 42, 0.1)';
           continue;
         }
 
@@ -1116,7 +2008,9 @@ function FlexCarousel({ items = [], onSelectModule }) {
         )}deg) scale(${scaleVal.toFixed(3)})`;
         cardEl.style.opacity = opacity.toFixed(3);
         cardEl.style.zIndex = String(zIndex);
-        cardEl.style.boxShadow = '0 14px 32px -12px rgba(15, 23, 42, 0.12)';
+        cardEl.style.boxShadow = isDark
+          ? '0 14px 32px -12px rgba(0, 0, 0, 0.55)'
+          : '0 14px 32px -12px rgba(15, 23, 42, 0.12)';
       }
 
       if (settled) {
@@ -1136,14 +2030,16 @@ function FlexCarousel({ items = [], onSelectModule }) {
       if (rafId) cancelAnimationFrame(rafId);
       wakeRef.current = () => {};
     };
-  }, [count, containerWidth]);
+  }, [count, containerWidth, isDark]);
 
   const handlePointerDown = (e) => {
     if (e.target && e.target.closest && e.target.closest('button, input, select, a')) return;
     const touch = e.touches && e.touches[0];
     const clientX = touch ? touch.clientX : e.clientX;
+    const clientY = touch ? touch.clientY : e.clientY;
     stateRef.current.isDragging = true;
     stateRef.current.startX = clientX;
+    stateRef.current.startY = clientY;
     stateRef.current.dragStartPos = stateRef.current.currentPos;
     stateRef.current.movedDistance = 0;
     wakeRef.current();
@@ -1153,7 +2049,14 @@ function FlexCarousel({ items = [], onSelectModule }) {
     if (!stateRef.current.isDragging) return;
     const touch = e.touches && e.touches[0];
     const clientX = touch ? touch.clientX : e.clientX;
+    const clientY = touch ? touch.clientY : e.clientY;
     const dx = clientX - stateRef.current.startX;
+    const dy = clientY - stateRef.current.startY;
+    if (touch && Math.abs(dy) > Math.abs(dx) * 1.25 && stateRef.current.movedDistance < 12) {
+      stateRef.current.isDragging = false;
+      wakeRef.current();
+      return;
+    }
     stateRef.current.movedDistance = Math.abs(dx);
     const dragStepPx = containerWidth < 640 ? 220 : 280;
     stateRef.current.currentPos = stateRef.current.dragStartPos - dx / dragStepPx;
@@ -1245,7 +2148,10 @@ function FlexCarousel({ items = [], onSelectModule }) {
                 <ul className="space-y-1.5 text-xs sm:text-sm text-[#1D1D1F]/85">
                   {item.highlights.map((hl, hIdx) => (
                     <li key={hIdx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0071E3] shrink-0 mt-1.5" />
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0 mt-1.5"
+                        style={{ backgroundColor: primaryAccent }}
+                      />
                       <span className="leading-snug">{hl}</span>
                     </li>
                   ))}
@@ -1260,9 +2166,10 @@ function FlexCarousel({ items = [], onSelectModule }) {
                     e.stopPropagation();
                     if (onSelectModule) onSelectModule(item);
                   }}
+                  style={isCenter ? { backgroundColor: primaryAccent } : undefined}
                   className={`pp-btn inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full cursor-pointer shrink-0 ${
                     isCenter
-                      ? 'bg-[#0071E3] text-white hover:bg-[#0077ED]'
+                      ? 'text-white'
                       : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-black/10'
                   }`}
                 >
@@ -1293,8 +2200,13 @@ function FlexCarousel({ items = [], onSelectModule }) {
                   type="button"
                   onClick={() => goToIndex(idx)}
                   aria-label={`Перейти к карточке ${idx + 1}`}
+                  style={idx === activeIndex ? { backgroundColor: primaryAccent } : undefined}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === activeIndex ? 'w-6 bg-[#0071E3]' : 'w-2 bg-black/20 hover:bg-black/40'
+                    idx === activeIndex
+                      ? 'w-6'
+                      : isDark
+                      ? 'w-2 bg-white/25 hover:bg-white/45'
+                      : 'w-2 bg-black/20 hover:bg-black/40'
                   }`}
                 />
               ))}
@@ -1524,6 +2436,7 @@ function EmployerTrapsCrowdHero({ onOpenClaim }) {
     let di = 0;
     let nextAt = 0.5;
     let alive = true;
+    let isVisible = true;
 
     const pulseBeacon = () => {
       btile.classList.add('pulse');
@@ -1672,7 +2585,10 @@ function EmployerTrapsCrowdHero({ onOpenClaim }) {
     let nowSec = 0;
 
     const loop = (ms) => {
-      if (!alive) return;
+      if (!alive || !isVisible || document.hidden) {
+        raf = 0;
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0, (ms - last) / 1000));
       last = ms;
       nowSec += dt;
@@ -1776,11 +2692,27 @@ function EmployerTrapsCrowdHero({ onOpenClaim }) {
       raf = requestAnimationFrame(loop);
     };
 
+    let observer = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (isVisible && !raf && alive) {
+            last = performance.now();
+            raf = requestAnimationFrame(loop);
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(root);
+    }
+
     raf = requestAnimationFrame(loop);
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      if (observer) observer.disconnect();
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', measure);
       slots.forEach((s) => s.tip.remove());
@@ -1854,10 +2786,14 @@ const VALID_TABS = new Set([
   'documents',
   'radar',
   'traps',
+  'resources',
   'privacy',
   '404'
 ]);
+const PROTECTED_TABS = new Set(['calculator', 'documents', 'radar', 'traps']);
 const CHECKLIST_STORAGE_KEY = 'pravopodrostka_checklist_v1';
+const THEME_STORAGE_KEY = 'pravopodrostka_theme_v1';
+const PRIVACY_ACCEPTED_STORAGE_KEY = 'pravopodrostka_privacy_accepted_v1';
 const SUPPORT_EMAIL = 'spartaksarkisyan22@gmail.com';
 const SUPPORT_MAILTO_HREF = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
   'Обращение с сайта «ПравоПодростка 14–17»'
@@ -1899,6 +2835,13 @@ const SEO_METADATA = {
     keywords:
       'бесплатная стажировка законно ли, штрафы на работе для подростков, обман подростков на подработке, увольнение несовершеннолетнего ст 269 ТК РФ'
   },
+  resources: {
+    title: 'Полезные официальные источники РФ — ПравоПодростка 14–17',
+    description:
+      'Прямые ссылки на официальный сайт Президента РФ, Онлайнинспекцию.рф, Уполномоченного по правам ребёнка, Госуслуги, портал Банка России и базу законов.',
+    keywords:
+      'сайт президента РФ, онлайнинспекция рф, уполномоченный по правам ребенка, финкульт, госуслуги, право гов ру'
+  },
   privacy: {
     title: 'Политика конфиденциальности — ПравоПодростка 14–17',
     description:
@@ -1907,12 +2850,28 @@ const SEO_METADATA = {
   },
   '404': {
     title: 'Страница не найдена (404) — ПравоПодростка 14–17',
-    description: 'Запрошенная страница не найдена. Вернитесь на главную страницу навигатора по правам подростков.',
+    description:
+      'Запрошенная страница не найдена. Вернитесь на главную страницу навигатора по правам подростков.',
     keywords: 'ПравоПодростка 14 17, ТК РФ, ГК РФ'
   }
 };
 
 const CHANGELOG_ITEMS = [
+  {
+    date: 'Обновление 1.9',
+    title: 'Официальные источники и согласие с Политикой',
+    desc: 'Добавлен каталог государственных ресурсов РФ (Президент РФ, Онлайнинспекция.рф, Госуслуги) и окно Политики конфиденциальности перед первым использованием инструментов.'
+  },
+  {
+    date: 'Обновление 1.8',
+    title: 'Светлая, тёмная и цветобезопасная темы',
+    desc: 'В левом нижнем углу появилось меню выбора темы: Светлая, Тёмная и Для дальтоников.'
+  },
+  {
+    date: 'Обновление 1.7',
+    title: 'Быстрый интерактивный обзор сайта',
+    desc: 'На главном экране появилась анимированная демонстрация всех ключевых разделов за 14 секунд.'
+  },
   {
     date: 'Обновление 1.6',
     title: 'Новый логотип со щитом и анимация кнопок',
@@ -1924,19 +2883,54 @@ const CHANGELOG_ITEMS = [
     desc: 'В раздел «Ловушки работодателей» добавлена интерактивная сцена с разбором 5 частых нарушений ТК РФ.'
   },
   {
-    date: 'Обновление 1.4',
-    title: 'Retina-чёткость 3D-карусели и ровный дефис',
-    desc: 'Убрано размытие текста на карточках карусели и выровнен дефис в интерактивном заголовке «ПРАВО 14–17».'
-  },
-  {
-    date: 'Обновление 1.3',
-    title: 'Политика конфиденциальности и страница 404',
-    desc: 'Добавлена подробная Политика конфиденциальности (10 разделов), кнопка очистки localStorage и страница 404.'
-  },
-  {
     date: 'Запуск 1.0',
     title: 'Публикация сайта в интернете',
     desc: 'Запущены калькулятор подработки, конструктор документов, шкала прав 14/16/18 и симулятор финансов.'
+  }
+];
+
+const USEFUL_RESOURCES = [
+  {
+    category: 'Высшая государственная власть',
+    title: 'Официальный сайт Президента РФ',
+    desc: 'Федеральные законы, указы, инициативы по поддержке молодёжи и официальная интернет-приёмная.',
+    domain: 'kremlin.ru',
+    url: 'http://kremlin.ru/'
+  },
+  {
+    category: 'Защита трудовых прав',
+    title: 'Онлайнинспекция.рф (Роструд)',
+    desc: 'Официальный сервис Федеральной службы по труду и занятости: подача жалобы на работодателя и бесплатные консультации.',
+    domain: 'онлайнинспекция.рф',
+    url: 'https://xn--80akibcicpdbetz7e2g.xn--p1ai/'
+  },
+  {
+    category: 'Права несовершеннолетних',
+    title: 'Уполномоченный при Президенте РФ по правам ребёнка',
+    desc: 'Правовая помощь подросткам и родителям, защита прав в школе, семье и при трудоустройстве.',
+    domain: 'deti.gov.ru',
+    url: 'http://deti.gov.ru/'
+  },
+  {
+    category: 'Государственные сервисы',
+    title: 'Портал Госуслуг РФ',
+    desc: 'Оформление паспорта с 14 лет, СНИЛС, ИНН, справки для трудоустройства и цифровые сервисы для школьников.',
+    domain: 'gosuslugi.ru',
+    url: 'https://www.gosuslugi.ru/'
+  },
+  {
+    category: 'Финансовая безопасность',
+    title: 'Финансовая культура (Банк России)',
+    desc: 'Официальный просветительский портал ЦБ РФ: правила безопасности с банковской картой и защита от мошенников.',
+    domain: 'fincult.info',
+    url: 'https://fincult.info/'
+  },
+  {
+    category: 'Официальные тексты законов',
+    title: 'Официальный интернет-портал правовой информации',
+    desc: 'Государственная эталонная база актуальных редакций Трудового и Гражданского кодексов РФ.',
+    domain: 'pravo.gov.ru',
+    url: 'http://pravo.gov.ru/'
   }
 ];
 
@@ -1952,16 +2946,56 @@ export default function App() {
   };
 
   const [activeTab, setActiveTab] = useState(getTabFromHash);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark' || saved === 'colorblind' || saved === 'light') return saved;
+    } catch (_e) {
+      // ignore
+    }
+    return 'light';
+  });
+
+  const [privacyAccepted, setPrivacyAccepted] = useState(() => {
+    try {
+      return localStorage.getItem(PRIVACY_ACCEPTED_STORAGE_KEY) === '1';
+    } catch (_e) {
+      return false;
+    }
+  });
+  const [pendingConsentAction, setPendingConsentAction] = useState(null);
+
   const [toastMessage, setToastMessage] = useState('');
   const [secretLogs, setSecretLogs] = useState([]);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [showChangelog, setShowChangelog] = useState(false);
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
+  const [tourPlaySignal, setTourPlaySignal] = useState(0);
+
   const financeSectionRef = useRef(null);
+  const videoTourRef = useRef(null);
   const secretTimersRef = useRef([]);
   const logoClickRef = useRef({ count: 0, timer: null });
   const secretScenarioIdxRef = useRef(0);
+  const toastTimerRef = useRef(null);
 
-  const navigateTo = useCallback((tabId, options = {}) => {
+  const isDark = theme === 'dark';
+  const isCB = theme === 'colorblind';
+  const primaryAccent = isCB ? '#005AB5' : '#0071E3';
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_e) {
+      // ignore
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070B14' : '#F5F5F7');
+    }
+  }, [theme]);
+
+  const performNavigation = useCallback((tabId, options = {}) => {
     const nextTab = VALID_TABS.has(tabId) ? tabId : '404';
     setActiveTab(nextTab);
     try {
@@ -1981,6 +3015,26 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
+
+  const navigateTo = useCallback(
+    (tabId, options = {}) => {
+      const nextTab = VALID_TABS.has(tabId) ? tabId : '404';
+      if (PROTECTED_TABS.has(nextTab) && !privacyAccepted && !options.bypassPrivacy) {
+        setPendingConsentAction({ type: 'tab', tabId: nextTab, options });
+        return;
+      }
+      performNavigation(nextTab, options);
+    },
+    [privacyAccepted, performNavigation]
+  );
+
+  // Если пользователь открыл защищённый раздел напрямую по хэшу, сначала показываем Политику
+  useEffect(() => {
+    if (PROTECTED_TABS.has(activeTab) && !privacyAccepted) {
+      setPendingConsentAction({ type: 'tab', tabId: activeTab, options: {} });
+      performNavigation('overview');
+    }
+  }, [activeTab, privacyAccepted, performNavigation]);
 
   const SECRET_SCENARIOS = useMemo(
     () => [
@@ -2030,7 +3084,7 @@ export default function App() {
   }, [SECRET_SCENARIOS]);
 
   const handleLogoClick = useCallback(() => {
-    navigateTo('overview');
+    performNavigation('overview');
 
     const tracker = logoClickRef.current;
     tracker.count += 1;
@@ -2045,12 +3099,13 @@ export default function App() {
     tracker.timer = setTimeout(() => {
       tracker.count = 0;
     }, 650);
-  }, [navigateTo, triggerSecretLogoSequence]);
+  }, [performNavigation, triggerSecretLogoSequence]);
 
   useEffect(() => {
     return () => {
       secretTimersRef.current.forEach((id) => clearTimeout(id));
       if (logoClickRef.current.timer) clearTimeout(logoClickRef.current.timer);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
   }, []);
 
@@ -2060,7 +3115,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Динамические SEO-метатеги (title, description, keywords) для лучшей индексации в поиске
   useEffect(() => {
     const meta = SEO_METADATA[activeTab] || SEO_METADATA.overview;
     document.title = meta.title;
@@ -2079,7 +3133,6 @@ export default function App() {
     upsertMeta('keywords', meta.keywords);
   }, [activeTab]);
 
-  // Установка фирменной иконки-щита (favicon) во вкладке браузера
   useEffect(() => {
     const shieldSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 48"><rect width="44" height="48" rx="11" fill="#0071E3"/><path d="M22 6L9 11.3V22.2C9 31.4 14.6 38.7 22 41.2C29.4 38.7 35 31.4 35 22.2V11.3L22 6Z" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/><path d="M15.5 23.8L20 28.3L29.5 18.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const dataUri = `data:image/svg+xml,${encodeURIComponent(shieldSvg)}`;
@@ -2096,8 +3149,9 @@ export default function App() {
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? '' : prev));
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage('');
     }, 2800);
   }, []);
 
@@ -2135,7 +3189,8 @@ export default function App() {
       { id: 'calculator', label: 'Калькулятор подработки', icon: Calculator },
       { id: 'documents', label: 'Конструктор документов', icon: FileText },
       { id: 'radar', label: 'Шкала прав и финансы', icon: Scale },
-      { id: 'traps', label: 'Ловушки работодателей', icon: AlertTriangle }
+      { id: 'traps', label: 'Ловушки работодателей', icon: AlertTriangle },
+      { id: 'resources', label: 'Источники', icon: ExternalLink }
     ],
     []
   );
@@ -2212,6 +3267,20 @@ export default function App() {
           'Оплата каждого часа «пробной смены»'
         ],
         lawRef: 'Ст. 16, 192, 244 ТК РФ'
+      },
+      {
+        id: 'mod-resources',
+        targetTab: 'resources',
+        icon: ExternalLink,
+        badge: 'Инструмент 06',
+        title: 'Официальные источники РФ',
+        description:
+          'Прямые ссылки на сайт Президента РФ, Онлайнинспекцию.рф, Госуслуги, портал Банка России и эталонную базу законов.',
+        highlights: [
+          'kremlin.ru и pravo.gov.ru',
+          'Подача жалобы через Онлайнинспекцию.рф'
+        ],
+        lawRef: 'Госпорталы РФ'
       }
     ],
     []
@@ -2278,6 +3347,40 @@ export default function App() {
     }
     setChecklist([false, false, false, false, false]);
     showToast('Локальные данные чек-листа очищены');
+  }, [showToast]);
+
+  const handleAcceptPrivacy = useCallback(() => {
+    setPrivacyAccepted(true);
+    try {
+      localStorage.setItem(PRIVACY_ACCEPTED_STORAGE_KEY, '1');
+    } catch (_e) {
+      // ignore
+    }
+    const action = pendingConsentAction;
+    setPendingConsentAction(null);
+    if (!action) {
+      showToast('Согласие с Политикой конфиденциальности сохранено');
+      return;
+    }
+    if (action.type === 'tab') {
+      performNavigation(action.tabId, action.options);
+    } else if (action.type === 'checklist') {
+      setChecklist((prev) => {
+        const next = [...prev];
+        next[action.index] = !next[action.index];
+        return next;
+      });
+    }
+  }, [pendingConsentAction, performNavigation, showToast]);
+
+  const handleRevokePrivacy = useCallback(() => {
+    setPrivacyAccepted(false);
+    try {
+      localStorage.removeItem(PRIVACY_ACCEPTED_STORAGE_KEY);
+    } catch (_e) {
+      // ignore
+    }
+    showToast('Согласие сброшено — окно Политики снова появится при открытии инструментов');
   }, [showToast]);
 
   const completedChecks = checklist.filter(Boolean).length;
@@ -2543,13 +3646,18 @@ export default function App() {
   const [activeTrap, setActiveTrap] = useState(null);
 
   useEffect(() => {
-    if (!activeTrap) return;
+    if (!activeTrap && !pendingConsentAction && !showThemeMenu && !showChangelog) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveTrap(null);
+      if (e.key === 'Escape') {
+        setActiveTrap(null);
+        setPendingConsentAction(null);
+        setShowThemeMenu(false);
+        setShowChangelog(false);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTrap]);
+  }, [activeTrap, pendingConsentAction, showThemeMenu, showChangelog]);
 
   const employerTraps = useMemo(
     () => [
@@ -2629,9 +3737,9 @@ export default function App() {
         num: '3',
         title: 'Использование локального хранилища',
         paragraphs: [
-          'Для сохранения отметок в интерактивном чек-листе Сайт использует локальное хранилище браузера (localStorage).',
-          'В нём сохраняются только отметки о выполнении пунктов чек-листа. Эти сведения используются исключительно для отображения прогресса пользователя.',
-          'Пользователь может удалить сохранённые данные, очистив данные сайта в настройках своего браузера.'
+          'Для сохранения отметок в интерактивном чек-листе, выбранной темы и факта ознакомления с настоящей Политикой Сайт использует локальное хранилище браузера (localStorage).',
+          'Эти сведения хранятся исключительно на вашем устройстве и никуда не передаются.',
+          'Пользователь может удалить сохранённые данные, очистив данные сайта в настройках своего браузера или нажав кнопку ниже.'
         ],
         hasClearStorageAction: true
       },
@@ -2700,70 +3808,6 @@ export default function App() {
     []
   );
 
-  const convenienceFeatures = useMemo(
-    () => [
-      {
-        icon: Zap,
-        title: 'Вместо 400 страниц кодексов — один понятный алгоритм',
-        desc: 'Встроенный калькулятор сам сопоставляет ваш возраст, учебный период и график с федеральными лимитами ТК РФ за пару секунд.'
-      },
-      {
-        icon: Smartphone,
-        title: 'Удобно открыть прямо на собеседовании с телефона',
-        desc: 'Если менеджер предлагает «бесплатную пробную смену» или штрафы, вы можете сразу открыть нужную статью закона прямо при разговоре.'
-      },
-      {
-        icon: FileText,
-        title: 'Готовые юридические бланки без помощи юриста',
-        desc: 'В конструкторе уже заложены точные формулировки и ссылки на статьи 16, 63, 67, 70 и 267 ТК РФ с выгрузкой в .txt и печатью.'
-      },
-      {
-        icon: Users,
-        title: 'Полезен одновременно подросткам и их родителям',
-        desc: 'Показывает родителям законные границы труда в 14–17 лет и помогает за минуту оформить письменное согласие на трудоустройство.'
-      },
-      {
-        icon: BookOpen,
-        title: 'Живой человеческий язык без сложного канцелярита',
-        desc: 'Разбираем реальные ситуации: работа бариста, курьером, в ПВЗ, оформление молодежной карты и возврат товара в магазин.'
-      },
-      {
-        icon: Lock,
-        title: 'Полная конфиденциальность и доступ без регистрации',
-        desc: 'Все расчеты и генерация документов происходят локально прямо в вашем браузере без создания аккаунта и ввода телефона.'
-      }
-    ],
-    []
-  );
-
-  const audienceScenarios = useMemo(
-    () => [
-      {
-        badge: 'Для подростков 14–17 лет',
-        title: 'Перед выходом на первую подработку',
-        text: 'Поможет заранее проверить объявление о вакансии, отличить честного работодателя от тех, кто экономит на школьниках, и защитить свою первую зарплату.',
-        actionLabel: 'Проверить вакансию',
-        targetTab: 'calculator'
-      },
-      {
-        badge: 'Для родителей и опекунов',
-        title: 'Контроль безопасности и оформление согласия',
-        text: 'Позволит убедиться, что график смены не мешает учебе, и за одну минуту сформировать письменное согласие по ч. 3 ст. 63 ТК РФ.',
-        actionLabel: 'Собрать согласие',
-        targetTab: 'documents'
-      },
-      {
-        badge: 'Для владельцев карт 14+',
-        title: 'Финансовая грамотность и защита от мошенников',
-        text: 'Объяснит, как самостоятельно распоряжаться своим заработком по ст. 26 ГК РФ и почему нельзя передавать свою карту третьим лицам.',
-        actionLabel: 'Открыть симулятор сделок',
-        targetTab: 'radar',
-        scrollToFinance: true
-      }
-    ],
-    []
-  );
-
   const faqItems = useMemo(
     () => [
       {
@@ -2794,25 +3838,26 @@ export default function App() {
 
   return (
     <div
+      data-theme={theme}
       style={{
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       }}
-      className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col relative antialiased"
+      className="pp-app min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col relative antialiased transition-colors duration-300"
     >
       <style>{GLOBAL_STYLES}</style>
 
       {/* ПОЛНОЭКРАННЫЙ ЖИВОЙ ФОН GRADIENTASCII */}
-      <GradientASCII />
+      <GradientASCII theme={theme} />
 
       {/* ШАПКА В СТИЛЕ APPLE */}
       <header className="w-full bg-[#F5F5F7]/80 backdrop-blur-xl border-b border-black/[0.06] sticky top-0 z-40">
-        <div className="w-full px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4 overflow-x-auto">
+        <div className="w-full px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4 overflow-x-auto pp-no-scrollbar">
           <button
             type="button"
             onClick={handleLogoClick}
             className="brand-logo-btn flex items-center gap-3 text-left shrink-0 cursor-pointer group"
           >
-            <BrandLogo />
+            <BrandLogo theme={theme} />
             <span className="hidden xl:inline text-xs font-medium text-[#6E6E73] border-l border-black/10 pl-3 whitespace-nowrap">
               ТК РФ и ГК РФ
             </span>
@@ -2843,7 +3888,10 @@ export default function App() {
       </header>
 
       {/* ОСНОВНОЙ КОНТЕНТ */}
-      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+      <main
+        key={activeTab}
+        className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 pp-tab-enter"
+      >
         {/* ВКЛАДКА 1: ОБЗОР */}
         {activeTab === 'overview' && (
           <div className="space-y-10">
@@ -2852,19 +3900,20 @@ export default function App() {
               <div
                 className="pointer-events-none absolute inset-0 -z-10"
                 style={{
-                  background:
-                    'radial-gradient(ellipse 75% 65% at 50% 48%, rgba(245, 245, 247, 0.9) 0%, rgba(245, 245, 247, 0.48) 65%, rgba(245, 245, 247, 0) 100%)'
+                  background: isDark
+                    ? 'radial-gradient(ellipse 75% 65% at 50% 48%, rgba(7, 11, 20, 0.88) 0%, rgba(7, 11, 20, 0.45) 65%, rgba(7, 11, 20, 0) 100%)'
+                    : 'radial-gradient(ellipse 75% 65% at 50% 48%, rgba(245, 245, 247, 0.9) 0%, rgba(245, 245, 247, 0.48) 65%, rgba(245, 245, 247, 0) 100%)'
                 }}
               />
 
               <div className="max-w-5xl mx-auto">
-                <TechText text="ПРАВО 14–17" />
+                <TechText text="ПРАВО 14–17" theme={theme} />
               </div>
 
               <div className="max-w-3xl mx-auto mt-1 px-2">
                 <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0071E3] bg-white/85 backdrop-blur-md border border-black/[0.07] px-4 py-1.5 rounded-full mb-3.5 shadow-sm">
                   <span>Глава 42 ТК РФ</span>
-                  <span className="text-black/20">•</span>
+                  <span className="opacity-30">•</span>
                   <span>Статья 26 ГК РФ</span>
                 </div>
 
@@ -2882,7 +3931,8 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigateTo('calculator')}
-                    className="pp-btn inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white font-semibold px-7 py-3 rounded-full text-sm sm:text-base shadow-sm cursor-pointer"
+                    style={{ backgroundColor: primaryAccent }}
+                    className="pp-btn inline-flex items-center gap-2 text-white font-semibold px-7 py-3 rounded-full text-sm sm:text-base shadow-sm cursor-pointer"
                   >
                     <span>Проверить вакансию</span>
                     <ArrowRight className="w-4 h-4" />
@@ -2894,287 +3944,39 @@ export default function App() {
                   >
                     <span>Собрать документ</span>
                   </button>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#6E6E73] font-medium">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0" />
-                    Без испытательного срока (ст. 70 ТК РФ)
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0" />
-                    Сокращенная смена (ст. 92, 94 ТК РФ)
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0" />
-                    Своя карта и вклад с 14 лет (ст. 26 ГК РФ)
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTourPlaySignal((s) => s + 1);
+                      if (videoTourRef.current) {
+                        videoTourRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      }
+                    }}
+                    className="pp-btn inline-flex items-center gap-2 bg-[#0071E3]/[0.09] hover:bg-[#0071E3]/[0.15] text-[#0071E3] border border-[#0071E3]/20 font-semibold px-6 py-3 rounded-full text-sm sm:text-base cursor-pointer"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>Быстрый обзор</span>
+                  </button>
                 </div>
               </div>
             </section>
+
+            {/* ИНТЕРАКТИВНЫЙ БЫСТРЫЙ ОБЗОР */}
+            <div ref={videoTourRef} className="relative z-10">
+              <SiteVideoTour
+                onNavigate={navigateTo}
+                playSignal={tourPlaySignal}
+                theme={theme}
+              />
+            </div>
 
             {/* 3D-КАРУСЕЛЬ */}
             <section className="relative z-10">
-              <FlexCarousel items={carouselModules} onSelectModule={handleOpenCarouselModule} />
-            </section>
-
-            {/* КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ */}
-            <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                {
-                  value: '< 60 сек',
-                  label: 'Быстрая проверка',
-                  sub: 'Среднее время анализа вакансии в калькуляторе'
-                },
-                {
-                  value: '14+ статей',
-                  label: 'Точная база законов',
-                  sub: 'Нормы главы 42 ТК РФ и статьи 26 ГК РФ без воды'
-                },
-                {
-                  value: '3 шаблона',
-                  label: 'Готовые документы',
-                  sub: 'Автозаполнение и выгрузка в .txt или печать в PDF'
-                },
-                {
-                  value: '24 / 7',
-                  label: 'С любого устройства',
-                  sub: 'Бесплатный доступ со смартфона без регистрации'
-                }
-              ].map((stat, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white/95 rounded-[24px] border border-black/[0.06] p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
-                >
-                  <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0071E3] mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm sm:text-base font-semibold text-[#1D1D1F]">
-                    {stat.label}
-                  </div>
-                  <div className="text-xs sm:text-sm text-[#6E6E73] mt-1 leading-snug">
-                    {stat.sub}
-                  </div>
-                </div>
-              ))}
-            </section>
-
-            {/* КОМУ ПОМОГАЕТ САЙТ */}
-            <section className="space-y-5">
-              <div className="px-1">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] mb-1">
-                  Практическая польза
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
-                  Кому и в каких ситуациях помогает сайт
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {audienceScenarios.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-white/95 rounded-[28px] border border-black/[0.06] p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between"
-                  >
-                    <div>
-                      <span className="inline-block text-xs font-semibold text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full mb-3.5">
-                        {item.badge}
-                      </span>
-                      <h3 className="text-xl font-semibold tracking-tight text-[#1D1D1F] mb-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#6E6E73] leading-relaxed mb-5">
-                        {item.text}
-                      </p>
-                    </div>
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          navigateTo(item.targetTab, {
-                            scrollToFinance: Boolean(item.scrollToFinance)
-                          })
-                        }
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:underline cursor-pointer"
-                      >
-                        <span>{item.actionLabel}</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* ДОРОЖНАЯ КАРТА ВОЗРАСТОВ */}
-            <section className="bg-white/95 rounded-[28px] border border-black/[0.06] p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-              <div className="mb-6">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] mb-1">
-                  Возрастные рубежи
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
-                  От 14 до 18 лет: как расширяются ваши права
-                </h2>
-                <p className="text-[#6E6E73] text-base mt-1">
-                  Ключевые этапы трудовой и гражданской дееспособности по законам РФ.
-                </p>
-              </div>
-
-              <div className="md:hidden space-y-3.5">
-                {[
-                  {
-                    age: '14',
-                    title: '14 лет • Паспорт и первый доход',
-                    points: [
-                      'Легкий труд с согласия родителя (ст. 63 ТК РФ)',
-                      'Своя карта, вклад и трата зарплаты (ст. 26 ГК РФ)',
-                      'До 2,5 ч/день в учебу, до 4 ч в каникулы'
-                    ]
-                  },
-                  {
-                    age: '16',
-                    title: '16 лет • Самостоятельный договор',
-                    points: [
-                      'Трудовой договор без согласия родителей',
-                      'Право на эмансипацию (ст. 27 ГК РФ)',
-                      'До 4 ч/день в учебу, до 7 ч в каникулы'
-                    ]
-                  },
-                  {
-                    age: '18',
-                    title: '18 лет • Полная дееспособность',
-                    points: [
-                      'Полная дееспособность (ст. 21 ГК РФ)',
-                      'Стандартная 40-часовая рабочая неделя',
-                      'Снятие возрастных ограничений ТК РФ'
-                    ]
-                  }
-                ].map((step, sIdx) => (
-                  <div
-                    key={sIdx}
-                    className="rounded-2xl bg-[#F5F5F7] border border-black/[0.05] p-4 flex items-start gap-3.5"
-                  >
-                    <span className="w-9 h-9 rounded-full bg-[#0071E3] text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
-                      {step.age}
-                    </span>
-                    <div>
-                      <div className="font-semibold text-base text-[#1D1D1F] mb-1.5">
-                        {step.title}
-                      </div>
-                      <ul className="space-y-1 text-xs text-[#6E6E73]">
-                        {step.points.map((pt, pIdx) => (
-                          <li key={pIdx}>• {pt}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="hidden md:block overflow-x-auto">
-                <svg viewBox="0 0 980 185" className="w-full h-auto block">
-                  <line
-                    x1="160"
-                    y1="42"
-                    x2="820"
-                    y2="42"
-                    stroke="#E5E5EA"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="160"
-                    y1="42"
-                    x2="490"
-                    y2="42"
-                    stroke="#0071E3"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-
-                  <circle cx="160" cy="42" r="19" fill="#0071E3" />
-                  <text
-                    x="160"
-                    y="47"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="14"
-                    fontWeight="bold"
-                  >
-                    14
-                  </text>
-                  <rect x="30" y="74" width="260" height="98" rx="16" fill="#F5F5F7" />
-                  <text x="48" y="98" fill="#1D1D1F" fontSize="14" fontWeight="600">
-                    14 лет • Паспорт и первый доход
-                  </text>
-                  <text x="48" y="120" fill="#6E6E73" fontSize="12.5">
-                    • Легкий труд с согласия родителя (ст. 63 ТК)
-                  </text>
-                  <text x="48" y="139" fill="#6E6E73" fontSize="12.5">
-                    • Своя карта, вклад, трата зарплаты (ст. 26 ГК)
-                  </text>
-                  <text x="48" y="158" fill="#6E6E73" fontSize="12.5">
-                    • До 2,5 ч/день в учебу, до 4 ч в каникулы
-                  </text>
-
-                  <circle cx="490" cy="42" r="19" fill="#0071E3" />
-                  <text
-                    x="490"
-                    y="47"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="14"
-                    fontWeight="bold"
-                  >
-                    16
-                  </text>
-                  <rect x="360" y="74" width="260" height="98" rx="16" fill="#F5F5F7" />
-                  <text x="378" y="98" fill="#1D1D1F" fontSize="14" fontWeight="600">
-                    16 лет • Самостоятельный договор
-                  </text>
-                  <text x="378" y="120" fill="#6E6E73" fontSize="12.5">
-                    • Трудовой договор без согласия родителей
-                  </text>
-                  <text x="378" y="139" fill="#6E6E73" fontSize="12.5">
-                    • Право на эмансипацию (ст. 27 ГК РФ)
-                  </text>
-                  <text x="378" y="158" fill="#6E6E73" fontSize="12.5">
-                    • До 4 ч/день в учебу, до 7 ч в каникулы
-                  </text>
-
-                  <circle
-                    cx="820"
-                    cy="42"
-                    r="19"
-                    fill="#FFFFFF"
-                    stroke="#0071E3"
-                    strokeWidth="3"
-                  />
-                  <text
-                    x="820"
-                    y="47"
-                    textAnchor="middle"
-                    fill="#0071E3"
-                    fontSize="14"
-                    fontWeight="bold"
-                  >
-                    18
-                  </text>
-                  <rect x="690" y="74" width="260" height="98" rx="16" fill="#F5F5F7" />
-                  <text x="708" y="98" fill="#1D1D1F" fontSize="14" fontWeight="600">
-                    18 лет • Полная дееспособность
-                  </text>
-                  <text x="708" y="120" fill="#6E6E73" fontSize="12.5">
-                    • Полная дееспособность (ст. 21 ГК РФ)
-                  </text>
-                  <text x="708" y="139" fill="#6E6E73" fontSize="12.5">
-                    • Стандартная 40-часовая рабочая неделя
-                  </text>
-                  <text x="708" y="158" fill="#6E6E73" fontSize="12.5">
-                    • Снятие возрастных ограничений ТК РФ
-                  </text>
-                </svg>
-              </div>
+              <FlexCarousel
+                items={carouselModules}
+                onSelectModule={handleOpenCarouselModule}
+                theme={theme}
+              />
             </section>
 
             {/* ЧЕК-ЛИСТ БЕЗОПАСНОСТИ */}
@@ -3207,8 +4009,8 @@ export default function App() {
 
               <div className="w-full h-2.5 bg-[#F5F5F7] rounded-full overflow-hidden mb-2">
                 <div
-                  className="h-full bg-[#0071E3] transition-all duration-300 rounded-full"
-                  style={{ width: `${checkProgress}%` }}
+                  className="h-full transition-all duration-300 rounded-full"
+                  style={{ width: `${checkProgress}%`, backgroundColor: primaryAccent }}
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-medium mb-6">
@@ -3236,6 +4038,10 @@ export default function App() {
                       type="checkbox"
                       checked={checklist[index]}
                       onChange={() => {
+                        if (!privacyAccepted) {
+                          setPendingConsentAction({ type: 'checklist', index });
+                          return;
+                        }
                         const next = [...checklist];
                         next[index] = !next[index];
                         setChecklist(next);
@@ -3248,38 +4054,6 @@ export default function App() {
                     </div>
                   </label>
                 ))}
-              </div>
-            </section>
-
-            {/* ПОЧЕМУ ЭТОТ САЙТ УДОБЕН */}
-            <section className="bg-white/95 rounded-[28px] border border-black/[0.06] p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-              <div className="max-w-3xl mb-8">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3] mb-1">
-                  Преимущества платформы
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] mb-2.5">
-                  Почему этот навигатор удобнее обычных справочников
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {convenienceFeatures.map((feat, idx) => {
-                  const FeatIcon = feat.icon;
-                  return (
-                    <div
-                      key={idx}
-                      className="rounded-3xl bg-[#F5F5F7]/85 border border-black/[0.04] p-6"
-                    >
-                      <div className="w-11 h-11 rounded-2xl bg-white text-[#0071E3] shadow-sm flex items-center justify-center mb-4">
-                        <FeatIcon className="w-5 h-5" />
-                      </div>
-                      <h3 className="text-lg font-semibold tracking-tight text-[#1D1D1F] leading-snug mb-2">
-                        {feat.title}
-                      </h3>
-                      <p className="text-sm text-[#6E6E73] leading-relaxed">{feat.desc}</p>
-                    </div>
-                  );
-                })}
               </div>
             </section>
 
@@ -3326,9 +4100,9 @@ export default function App() {
               </div>
             </section>
 
-            {/* ЧТО МЫ ХОТИМ ДОБАВИТЬ (2 ЗАДАЧИ В СООТВЕТСТВИИ С ПОЛИТИКОЙ КОНФИДЕНЦИАЛЬНОСТИ) */}
+            {/* ЧТО МЫ ХОТИМ ДОБАВИТЬ (БЕЗ ТРЕНАЖЁРА) */}
             <section className="bg-white/95 rounded-[28px] border border-black/[0.06] p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
-              <div className="max-w-3xl mb-8">
+              <div className="max-w-3xl mb-7">
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full mb-2.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>План развития проекта</span>
@@ -3338,64 +4112,47 @@ export default function App() {
                 </h2>
                 <p className="text-[#6E6E73] text-base sm:text-lg leading-relaxed">
                   Мы продолжаем развивать «ПравоПодростка 14–17» с полным соблюдением нашей
-                  Политики конфиденциальности. Вот ключевые функции следующих версий:
+                  Политики конфиденциальности.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="rounded-3xl bg-[#F5F5F7]/90 border border-[#0071E3]/20 p-6 sm:p-7 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="w-11 h-11 rounded-2xl bg-[#0071E3] text-white shadow-sm flex items-center justify-center">
-                        <ExternalLink className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/10 px-3 py-1 rounded-full">
-                        Следующий этап
-                      </span>
+              <div className="rounded-3xl bg-[#F5F5F7]/90 border border-[#0071E3]/20 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div
+                      style={{ backgroundColor: primaryAccent }}
+                      className="w-11 h-11 rounded-2xl text-white shadow-sm flex items-center justify-center"
+                    >
+                      <Shield className="w-5 h-5" />
                     </div>
-                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1F] leading-snug mb-2.5">
-                      Отдельные ссылки на другие полезные статьи и кодексы
-                    </h3>
-                    <p className="text-sm text-[#6E6E73] leading-relaxed">
-                      Добавим структурированный каталог прямых ссылок на официальные тексты смежных
-                      статей Трудового, Гражданского и Административного кодексов РФ (ст. 5.27 КоАП
-                      РФ об ответственности работодателя, Закон о защите прав потребителей), а
-                      также памятки Роструда и сервиса «Онлайнинспекция.рф».
-                    </p>
+                    <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/10 px-3 py-1 rounded-full">
+                      В планах
+                    </span>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-black/[0.06] text-xs font-medium text-[#0071E3]">
-                    Прямые переходы к первоисточникам законов РФ
-                  </div>
+                  <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1F] leading-snug mb-2.5">
+                    Конструктор жалобы в трудовую инспекцию
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                    Если работодатель отказывается оплачивать отработанные смены даже после
+                    письменной претензии, сервис поможет пошагово сформировать официальное
+                    обращение в Государственную инспекцию труда (ГИТ) прямо в браузере.
+                  </p>
                 </div>
-
-                <div className="rounded-3xl bg-[#F5F5F7]/90 border border-black/[0.05] p-6 sm:p-7 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="w-11 h-11 rounded-2xl bg-white text-[#0071E3] shadow-sm flex items-center justify-center">
-                        <Shield className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-semibold text-[#6E6E73] bg-black/[0.05] px-3 py-1 rounded-full">
-                        В планах
-                      </span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1F] leading-snug mb-2.5">
-                      Конструктор жалобы в трудовую инспекцию
-                    </h3>
-                    <p className="text-sm text-[#6E6E73] leading-relaxed">
-                      Если работодатель отказывается оплачивать отработанные смены даже после
-                      письменной претензии, сервис поможет пошагово сформировать официальное
-                      обращение в Государственную инспекцию труда (ГИТ) прямо в браузере.
-                    </p>
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-black/[0.06] text-xs font-medium text-[#6E6E73]">
-                    Пошаговый алгоритм защиты при невыплате зарплаты
-                  </div>
+                <div className="mt-5 pt-4 border-t border-black/[0.06] text-xs font-medium text-[#0071E3]">
+                  Пошаговый алгоритм защиты при невыплате зарплаты
                 </div>
               </div>
             </section>
 
             {/* ФИНАЛЬНЫЙ БЛОК */}
-            <section className="bg-gradient-to-br from-[#0071E3] to-[#0284C7] text-white rounded-[28px] p-7 sm:p-11 shadow-[0_12px_32px_rgba(0,113,227,0.22)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <section
+              style={
+                isCB
+                  ? { background: 'linear-gradient(135deg, #005AB5 0%, #003E80 100%)' }
+                  : undefined
+              }
+              className="bg-gradient-to-br from-[#0071E3] to-[#0284C7] text-white rounded-[28px] p-7 sm:p-11 shadow-[0_12px_32px_rgba(0,113,227,0.22)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+            >
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full mb-3">
                   <Clock className="w-3.5 h-3.5" />
@@ -3592,7 +4349,8 @@ export default function App() {
                             setDocType('consent');
                             navigateTo('documents');
                           }}
-                          className="pp-btn inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer"
+                          style={{ backgroundColor: primaryAccent }}
+                          className="pp-btn inline-flex items-center gap-2 text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer"
                         >
                           Оформить согласие родителей <ArrowRight className="w-4 h-4" />
                         </button>
@@ -3617,7 +4375,8 @@ export default function App() {
                           setDocType('internship');
                           navigateTo('documents');
                         }}
-                        className="pp-btn inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer"
+                        style={{ backgroundColor: primaryAccent }}
+                        className="pp-btn inline-flex items-center gap-2 text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer"
                       >
                         Составить письменное требование <ArrowRight className="w-4 h-4" />
                       </button>
@@ -3814,7 +4573,8 @@ export default function App() {
                     onClick={() =>
                       copyText(buildDocumentText(), 'Текст документа скопирован в буфер обмена')
                     }
-                    className="pp-btn inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer shadow-sm"
+                    style={{ backgroundColor: primaryAccent }}
+                    className="pp-btn inline-flex items-center gap-2 text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer shadow-sm"
                   >
                     <Copy className="w-4 h-4" />
                     <span>Скопировать текст</span>
@@ -4009,7 +4769,60 @@ export default function App() {
           </div>
         )}
 
-        {/* ВКЛАДКА 6: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ */}
+        {/* ВКЛАДКА 6: ПОЛЕЗНЫЕ ОФИЦИАЛЬНЫЕ ИСТОЧНИКИ */}
+        {activeTab === 'resources' && (
+          <div className="space-y-6">
+            <section className="bg-white/95 rounded-[28px] border border-black/[0.06] p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+              <div className="max-w-3xl mb-7">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0071E3] bg-[#0071E3]/[0.08] px-3 py-1 rounded-full mb-2.5">
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Проверенные государственные ресурсы</span>
+                </div>
+                <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] mb-2">
+                  Полезные официальные источники
+                </h1>
+                <p className="text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                  Прямые ссылки на официальные порталы РФ, где можно сверить актуальные редакции
+                  законов, получить бесплатную консультацию или подать официальное обращение.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {USEFUL_RESOURCES.map((res, idx) => (
+                  <a
+                    key={idx}
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group rounded-3xl bg-[#F5F5F7]/90 border border-black/[0.06] hover:border-[#0071E3]/40 p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="text-[11px] font-semibold text-[#0071E3] bg-[#0071E3]/[0.09] px-2.5 py-1 rounded-full">
+                          {res.category}
+                        </span>
+                        <span className="w-8 h-8 rounded-full bg-white text-[#6E6E73] group-hover:bg-[#0071E3] group-hover:text-white flex items-center justify-center shadow-sm transition-colors shrink-0">
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <h2 className="text-base sm:text-lg font-semibold tracking-tight text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors leading-snug mb-1.5">
+                        {res.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#6E6E73] leading-relaxed">{res.desc}</p>
+                    </div>
+
+                    <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between text-xs font-semibold text-[#0071E3]">
+                      <span className="truncate">{res.domain}</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* ВКЛАДКА 7: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ */}
         {activeTab === 'privacy' && (
           <div className="space-y-6">
             <section className="bg-white/95 rounded-[28px] border border-black/[0.06] p-6 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
@@ -4091,7 +4904,7 @@ export default function App() {
                       sec.afterParagraphs.map((ap, apIdx) => <p key={apIdx}>{ap}</p>)}
 
                     {sec.hasClearStorageAction && (
-                      <div className="pt-2">
+                      <div className="pt-2 flex flex-wrap gap-2.5">
                         <button
                           type="button"
                           onClick={clearLocalStorageData}
@@ -4100,6 +4913,26 @@ export default function App() {
                           <Trash2 className="w-3.5 h-3.5 text-[#0071E3]" />
                           <span>Очистить сохранённые отметки чек-листа</span>
                         </button>
+                        {privacyAccepted ? (
+                          <button
+                            type="button"
+                            onClick={handleRevokePrivacy}
+                            className="pp-btn inline-flex items-center gap-2 bg-[#F5F5F7] hover:bg-black/[0.08] text-[#1D1D1F] text-xs sm:text-sm font-medium px-4 py-2 rounded-full cursor-pointer"
+                          >
+                            <Lock className="w-3.5 h-3.5 text-[#0071E3]" />
+                            <span>Сбросить отметку согласия с Политикой</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={handleAcceptPrivacy}
+                            style={{ backgroundColor: primaryAccent }}
+                            className="pp-btn inline-flex items-center gap-2 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full cursor-pointer"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Принять условия Политики</span>
+                          </button>
+                        )}
                       </div>
                     )}
 
@@ -4144,7 +4977,8 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTo('overview')}
-                  className="pp-btn inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer"
+                  style={{ backgroundColor: primaryAccent }}
+                  className="pp-btn inline-flex items-center gap-2 text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>На главную</span>
@@ -4160,11 +4994,11 @@ export default function App() {
             <section className="text-center">
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0071E3] bg-white/90 border border-black/[0.07] px-4 py-1.5 rounded-full mb-3">
                 <span>Ошибка 404</span>
-                <span className="text-black/20">•</span>
+                <span className="opacity-30">•</span>
                 <span>Статья не найдена</span>
               </div>
               <div className="max-w-4xl mx-auto">
-                <TechText text="404" fontSize={156} />
+                <TechText text="404" fontSize={156} theme={theme} />
               </div>
               <div className="max-w-xl mx-auto mt-1">
                 <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#1D1D1F] mb-4">
@@ -4180,7 +5014,8 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTo('overview')}
-                  className="pp-btn inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium px-7 py-3.5 rounded-full text-base shadow-sm cursor-pointer"
+                  style={{ backgroundColor: primaryAccent }}
+                  className="pp-btn inline-flex items-center gap-2 text-white font-medium px-7 py-3.5 rounded-full text-base shadow-sm cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Вернуться на главную</span>
@@ -4238,6 +5073,102 @@ export default function App() {
         )}
       </main>
 
+      {/* МОДАЛЬНОЕ ОКНО СОГЛАСИЯ С ПОЛИТИКОЙ КОНФИДЕНЦИАЛЬНОСТИ ПЕРЕД ИСПОЛЬЗОВАНИЕМ ИНСТРУМЕНТОВ */}
+      {pendingConsentAction && (
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingConsentAction(null);
+          }}
+          className="fixed inset-0 bg-black/40 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Политика конфиденциальности"
+        >
+          <div className="bg-white rounded-[28px] border border-black/[0.08] max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0071E3] bg-[#0071E3]/[0.09] px-3 py-1 rounded-full mb-2">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Перед началом работы</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+                  Политика конфиденциальности
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingConsentAction(null)}
+                className="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-black/10 flex items-center justify-center text-[#1D1D1F] cursor-pointer shrink-0"
+                aria-label="Закрыть окно"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-sm text-[#6E6E73] leading-relaxed">
+              Чтобы воспользоваться калькулятором, конструктором документов и другими инструментами
+              сайта «ПравоПодростка 14–17», ознакомьтесь с основными условиями:
+            </p>
+
+            <div className="bg-[#F5F5F7] rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm text-[#1D1D1F]/90">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
+                <span>
+                  Сайт не требует регистрации и <strong>не отправляет</strong> введённые данные на
+                  сторонние серверы — все расчёты и документы формируются локально в браузере.
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
+                <span>
+                  Мы рекомендуем не вводить серию и номер паспорта в онлайн-формы и использовать
+                  условные данные при заполнении образцов.
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
+                <span>
+                  Прогресс чек-листа и выбранная тема сохраняются только в локальном хранилище
+                  вашего браузера (localStorage).
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setPendingConsentAction(null);
+                  performNavigation('privacy');
+                }}
+                className="text-xs sm:text-sm font-semibold text-[#0071E3] hover:underline cursor-pointer"
+              >
+                Читать полный текст Политики
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPendingConsentAction(null)}
+                  className="pp-btn bg-[#F5F5F7] hover:bg-black/[0.08] text-[#1D1D1F] text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full cursor-pointer"
+                >
+                  Отмена
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAcceptPrivacy}
+                  style={{ backgroundColor: primaryAccent }}
+                  className="pp-btn inline-flex items-center gap-1.5 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full cursor-pointer shadow-sm"
+                >
+                  <Check className="w-4 h-4" />
+                  <span>Принимаю и продолжить</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* МОДАЛЬНОЕ ОКНО РАЗБОРА ЛОВУШКИ */}
       {activeTrap && (
         <div
@@ -4281,7 +5212,8 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => copyText(activeTrap.reply, 'Формулировка ответа скопирована')}
-                className="inline-flex items-center gap-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer transition-colors"
+                style={{ backgroundColor: primaryAccent }}
+                className="inline-flex items-center gap-2 text-white text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer transition-colors"
               >
                 <Copy className="w-4 h-4" />
                 <span>Скопировать ответ</span>
@@ -4303,10 +5235,63 @@ export default function App() {
         </div>
       )}
 
+      {/* ПЕРЕКЛЮЧАТЕЛЬ ТЕМ В ЛЕВОМ НИЖНЕМ УГЛУ */}
+      <div className="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2.5">
+        {showThemeMenu && (
+          <div className="w-56 bg-white/95 backdrop-blur-2xl rounded-3xl border border-black/[0.08] shadow-2xl p-2.5 space-y-1">
+            <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
+              Выбор темы
+            </div>
+            {[
+              { id: 'light', label: 'Светлая', icon: Sun },
+              { id: 'dark', label: 'Тёмная', icon: Moon },
+              { id: 'colorblind', label: 'Для дальтоников', icon: Eye }
+            ].map((item) => {
+              const TIcon = item.icon;
+              const active = theme === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setTheme(item.id);
+                    setShowThemeMenu(false);
+                  }}
+                  style={active ? { backgroundColor: primaryAccent } : undefined}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs sm:text-sm font-medium cursor-pointer transition-colors ${
+                    active
+                      ? 'text-white'
+                      : 'text-[#1D1D1F] hover:bg-black/[0.05]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <TIcon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </span>
+                  {active && <Check className="w-4 h-4" />}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            setShowThemeMenu((v) => !v);
+            setShowChangelog(false);
+          }}
+          className="pp-btn inline-flex items-center gap-2 bg-white/95 backdrop-blur-xl border border-black/[0.08] text-[#1D1D1F] hover:border-[#0071E3]/40 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg cursor-pointer"
+        >
+          <Palette className="w-4 h-4 text-[#0071E3]" />
+          <span>Темы</span>
+        </button>
+      </div>
+
       {/* ВИДЖЕТ «ЧТО НОВОГО» СПРАВА СНИЗУ */}
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
         {showChangelog && (
-          <div className="w-[320px] sm:w-[360px] bg-white/95 backdrop-blur-2xl rounded-3xl border border-black/[0.08] shadow-2xl p-5 max-h-[70vh] overflow-y-auto">
+          <div className="w-[310px] sm:w-[360px] bg-white/95 backdrop-blur-2xl rounded-3xl border border-black/[0.08] shadow-2xl p-5 max-h-[70vh] overflow-y-auto">
             <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-black/[0.07]">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#0071E3]" />
@@ -4342,7 +5327,10 @@ export default function App() {
 
         <button
           type="button"
-          onClick={() => setShowChangelog((v) => !v)}
+          onClick={() => {
+            setShowChangelog((v) => !v);
+            setShowThemeMenu(false);
+          }}
           className="pp-btn inline-flex items-center gap-2 bg-white/95 backdrop-blur-xl border border-black/[0.08] text-[#1D1D1F] hover:border-[#0071E3]/40 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg cursor-pointer"
         >
           <span className="relative flex h-2 w-2">
@@ -4364,7 +5352,7 @@ export default function App() {
 
       {/* СКРЫТАЯ ПАНЕЛЬ УВЕДОМЛЕНИЙ СЛЕВА ПРИ ТРОЙНОМ КЛИКЕ ПО ЛОГОТИПУ */}
       {secretLogs.length > 0 && (
-        <div className="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-[300px] sm:max-w-[330px]">
+        <div className="fixed bottom-20 left-5 z-50 flex flex-col gap-2.5 max-w-[300px] sm:max-w-[330px]">
           {secretLogs.map((item) => (
             <div
               key={item.id}
@@ -4392,7 +5380,7 @@ export default function App() {
                 onClick={handleLogoClick}
                 className="brand-logo-btn text-left cursor-pointer group"
               >
-                <BrandLogo compact />
+                <BrandLogo compact theme={theme} />
               </button>
               <p className="text-sm text-[#6E6E73] leading-relaxed max-w-md">
                 Интерактивный веб-навигатор по трудовым и гражданским правам несовершеннолетних на
@@ -4474,7 +5462,7 @@ export default function App() {
                   <Mail className="w-3.5 h-3.5" />
                   <span>Написать письмо в поддержку</span>
                 </a>
-                <span className="text-black/20">•</span>
+                <span className="opacity-30">•</span>
                 <button
                   type="button"
                   onClick={() => navigateTo('404')}
