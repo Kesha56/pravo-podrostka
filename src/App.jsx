@@ -217,51 +217,51 @@ const GLOBAL_STYLES = `
   .pp-app[data-theme="colorblind"] [class*="bg-[#FFF5F5]"] {
     background-color: #FFF6EE !important;
   }
-  .pp-app[data-theme="colorblind"] [class*="border-[#FF3B30]"] {
-    border-color: rgba(213, 94, 0, 0.35) !important;
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f7fe 60%, #e4effb 100%);
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .ok-badge {
-    background: #005AB5;
-    box-shadow: 0 0 0 2.5px #fff, 0 6px 12px -4px rgba(0, 90, 181, 0.6);
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .tg.warn {
-    color: #9A3412;
-    background: #FFEDD5;
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .tg.danger {
-    color: #9A3412;
-    background: #FFE4CC;
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .tg.ok {
-    color: #005AB5;
-    background: #DBEAFE;
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .cbox {
-    border-color: rgba(0, 90, 181, 0.22);
-    box-shadow: 0 10px 24px -10px rgba(0, 90, 181, 0.3);
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .cbox .lab {
-    background: rgba(0, 90, 181, 0.12);
-    color: #005AB5;
-  }
-  .pp-app[data-theme="colorblind"] .traps-stage .btile {
-    background: #005AB5 !important;
-    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.9), 0 14px 28px -10px rgba(0, 90, 181, 0.75);
-  }
-  .pp-app[data-theme="dark"][data-theme="colorblind"] .traps-stage .btile {
-    box-shadow: 0 0 0 5px rgba(15, 23, 42, 0.9), 0 14px 28px -10px rgba(0, 90, 181, 0.85);
-  }
+      const buildGradients = () => {
+        if (width <= 0 || height <= 0) return;
+        const bgGrad = ctx.createLinearGradient(0, 0, width * 0.5, height);
+        if (isDark) {
+          bgGrad.addColorStop(0, '#070B14');
+          bgGrad.addColorStop(0.5, '#0A1324');
+          bgGrad.addColorStop(1, '#070B14');
+        } else if (isCB) {
+          bgGrad.addColorStop(0, '#F5F7FA');
+          bgGrad.addColorStop(0.5, '#EEF4FB');
+          bgGrad.addColorStop(1, '#F5F7FA');
+        } else {
+          bgGrad.addColorStop(0, '#F5F5F7');
+          bgGrad.addColorStop(0.5, '#F2F7FC');
+          bgGrad.addColorStop(1, '#F5F5F7');
+        }
+        cachedBgGrad = bgGrad;
 
-  @media (prefers-reduced-motion: reduce) {
-    .pp-btn, .brand-shield-svg, .brand-check-path, .pp-tab-enter, .pp-fade-only, .pp-pop-in, .pp-dash-flow, .pp-click-ripple {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-`;
+        const horizonY = height * 0.34;
+        const radial = ctx.createRadialGradient(
+          width * 0.5,
+          horizonY,
+          10,
+          width * 0.5,
+          horizonY,
+          Math.max(width, height) * 0.72
+        );
+        if (isDark) {
+          radial.addColorStop(0, `rgba(56, 189, 248, ${0.12 * gradientOpacity})`);
+          radial.addColorStop(0.45, `rgba(0, 113, 227, ${0.07 * gradientOpacity})`);
+          radial.addColorStop(1, 'rgba(7, 11, 20, 0)');
+        } else if (isCB) {
+          radial.addColorStop(0, `rgba(0, 114, 178, ${0.12 * gradientOpacity})`);
+          radial.addColorStop(0.45, `rgba(0, 90, 181, ${0.06 * gradientOpacity})`);
+          radial.addColorStop(1, 'rgba(245, 247, 250, 0)');
+        } else {
+          radial.addColorStop(0, `rgba(56, 189, 248, ${0.14 * gradientOpacity})`);
+          radial.addColorStop(0.45, `rgba(0, 113, 227, ${0.07 * gradientOpacity})`);
+          radial.addColorStop(1, 'rgba(245, 245, 247, 0)');
+        }
+        cachedRadialGrad = radial;
+      };
+
+      const fontPx = Math.max(10, Math.floor(effectiveCellSize * 0.7));
+      ctx.font = `600 ${fontPx}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       buildGradients();
@@ -634,7 +634,7 @@ const TOUR_DOC_SAMPLE = {
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
 
-const SiteVideoTour = React.memo(function SiteVideoTour({ onNavigate, playSignal, theme }) {
+const SiteVideoTour = React.memo(function SiteVideoTour({ onNavigate, theme }) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isInView, setIsInView] = useState(true);
@@ -1537,7 +1537,6 @@ export default function App() {
             <div ref={videoTourRef} className="relative z-10">
               <SiteVideoTour
                 onNavigate={navigateTo}
-                playSignal={tourPlaySignal}
                 theme={theme}
               />
             </div>
